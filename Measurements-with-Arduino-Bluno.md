@@ -1,4 +1,4 @@
-# Wiki measurements on Arduino Bluno
+# Wiki: Measurements with Arduino Bluno
 
 The Arduino Bluno board must meet two objectives: obtaining and processing data providing by the different modules and sharing these data with a Raspberry Pi via Bluetooth Low Energy (BLE). The first part here describes how to achieve the first objective.
 
