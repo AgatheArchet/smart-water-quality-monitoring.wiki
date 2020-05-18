@@ -66,7 +66,9 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 3. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. Select *Arduino Uno* in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, a red LED should be on (PWR).
 4. Click on *Verify* button, and if successful on *Upload* button (icons just below File/Edit/Sketch in the upper left corner).  
 5. Finally, open the Serial Monitor (icon in the upper right corner), set the baud rate to 9600 and, "BOTH NL & CR" option. It is recommended to check *Autoscroll* box for better readability.  
-6. The measures and the current date should appear, they are directly saved on the SD card every 2 secs.  
+6. The measures and the current date should appear, they are directly saved on the SD card every 2 secs. 
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/Serial_monitor.png" width="325" height="225"></p> 
 
 ## 3. Calibrating the probes
 
@@ -81,6 +83,8 @@ According to the manufacturer, the probes can reasonably be calibrated every mon
 * ENTEREC: enters EC calibration mode.  
 * CALEC: calibrates the EC probe when plunged into one of the buffer solutions (with EC of 1413 µS/cm or 12.88 mS/cm). It automatically detects which solution is used.  
 * EXITEC: quits the EC calibration mode and saves the calibrated values (only if all buffer solutions have been used !).  
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/calibration_ph_4.png.jpg" width="325" height="225"></p>
 
 > Note: if only one buffer solution has been used, or if EXIT-- command have not been sent, calibration will fail.  
 
