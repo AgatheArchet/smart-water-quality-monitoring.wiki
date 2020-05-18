@@ -74,8 +74,8 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 
 According to the manufacturer, the probes can reasonably be calibrated every month. When the Arduino Bluno board is powered and the Serial Monitor opened, the measurements take into account previous calibrated values by default. These values are indicated in first lines printed to Serial Monitor. Calibration can be made at any time, one probe at a time, as long as the code is working on the Arduino board and Serial Monitor is opened. As a precaution, connect the Arduino first and then connect the probes to their associated circuit boards. When finished, disconnect the probes first and then disconnect the Arduino board.
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ec.jpg" width="640" height="480">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ph.jpg" width="640" height="480"></p> 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ec.jpg" width="320" height="240">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ph.jpg" width="320" height="240"></p> 
 
 ### How to enter in calibration mode
 
