@@ -28,11 +28,11 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 
 ### Connecting all elements :
 0. Add the IO expansion shield on the Arduino Bluno.  
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_0_bluno_and_shield.jpg" align="center" width="325" height="225">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_1_shield_on_bluno.jpg" align="center" width="325" height="225">
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_0_bluno_and_shield.jpg" width="325" height="225">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_1_shield_on_bluno.jpg" width="325" height="225"></p>
 
 1. Connect the pH module: plug the white end of the analog ("blue-red-black") cable to the pH data transfer board, and its black end to port A2 of the Bluno. The pH circuit board is now connected.  
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_2_ph_sensor.jpg" align="center" width="325" height="225">
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_2_ph_sensor.jpg" width="325" height="225"></p>
 
 2. Connect the EC module: plug the white end of the analog ("blue-red-black") cable to the analog signal isolator module (MCU side), and its black end to port A1.  
 3. Plug one end of the "orange-red-black" cable to the EC circuit board, and the other end to the IN terminal of the isolation module (sensor side). The EC circuit board is now connected. 
