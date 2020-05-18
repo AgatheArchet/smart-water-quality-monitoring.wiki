@@ -28,6 +28,7 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 
 ### Connecting all elements :
 0. Add the IO expansion shield on the Arduino Bluno.  
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_0_bluno_and_shield.jpg" width="48" height="48">
 ![image info](./pic/arduino_preparation_0_bluno_and_shield.jpg = 650x450)
 ![image info](./pic/arduino_preparation_1_shield_on_bluno.jpg = 650x450)
 
