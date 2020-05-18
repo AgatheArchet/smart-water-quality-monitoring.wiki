@@ -36,17 +36,17 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 
 2. Connect the EC module: plug the white end of the analog ("blue-red-black") cable to the analog signal isolator module (MCU side), and its black end to port A1.  
 3. Plug one end of the "orange-red-black" cable to the EC circuit board, and the other end to the IN terminal of the isolation module (sensor side). The EC circuit board is now connected. 
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_3_ec_sensor.jpg" align="center" width="325" height="225"> 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_3_ec_sensor.jpg" width="325" height="225"></p>
 
 4. Connect the Real-Time Clock (RTC) module: Plug the white end of the I2C 4-pins ("blue-green-red-black") cable to RTC, and its black end to the blue I2C interface.  
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_4_rtc_module.jpg" align="center" width="325" height="225"> 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_4_rtc_module.jpg" width="325" height="225"></p>
 
 5. Connect the micro-SD card module to the blue SD card slot. When inserted, the SD card should be pointing outwards the Arduino.  
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_5_sdcard_module.jpg" align="center" width="325" height="225"> 
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_5_sdcard_module_on.jpg" align="center" width="325" height="225">
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_5_sdcard_module.jpg" width="325" height="225"> 
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_5_sdcard_module_on.jpg" width="325" height="225"></p>
 
 6. All sensors are connected.
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_6_final.jpg" align="center" width="325" height="225">
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_6_final.jpg" width="325" height="225"></p>
 
 > The probes here are not directly connected to preserve them when they are not used. The manufacturer advises to not plug the probes to their circuit boards for too long when the Arduino board is not powered. The code still works without connecting the probes.
 
