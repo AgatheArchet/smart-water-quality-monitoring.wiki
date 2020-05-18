@@ -68,7 +68,7 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 5. Finally, open the Serial Monitor (icon in the upper right corner), set the baud rate to 9600 and, "BOTH NL & CR" option. It is recommended to check *Autoscroll* box for better readability.  
 6. The measures and the current date should appear, they are directly saved on the SD card every 2 secs. 
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/Serial_monitor.png" width="500" height="330"></p> 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/Serial_monitor.png" width="535" height="305"></p> 
 
 ## 3. Calibrating the probes
 
