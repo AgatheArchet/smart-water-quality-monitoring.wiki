@@ -41,7 +41,8 @@ The Arduino Bluno needs to act as a *peripheral* (equivalent to a server) during
 * AT+MIN_INTERVAL=10 (to change the minimum connection interval, here adapted for PC and Android)
 * AT+MAX_INTERVAL=10 (to change the maximum connection interval, here adapted for PC and Android)
 * AT+UART=115200 (to set the baud rate of UART, 115200 is recommended for BLE transmissions)
-* AT+SETTING=DEFPERIPHERAL (to set the last settings)
+* AT+SETTING=DEFPERIPHERAL (to set the last settings)   
+
 We can check if each order has been correctly processed with the (separate) commands: AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.
 
 ## 2. Configure the Raspberry Pi
