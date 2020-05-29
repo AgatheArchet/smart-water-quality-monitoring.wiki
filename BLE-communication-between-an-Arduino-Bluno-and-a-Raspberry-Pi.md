@@ -4,6 +4,7 @@ The measurements and time can be sent from the Arduino Bluno through Bluetooth L
 
 ### Material needed
 
+* Computer with Linux OS
 * Arduino IDE on your computer
 * 1 Arduino Bluno (DFRobot Bluno = Uno + BLE integrated module)
 * 1 USB-micro USB cable which ALLOWS data transmission
@@ -45,6 +46,13 @@ The Arduino Bluno needs to act as a *peripheral* (equivalent to a server) during
 
 We can check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.
 6. Exit AT mode with the "AT+EXIT" command.
+7. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on your phone or your computer, you should be able to detect the Arduino Bluno with its MAC address or its identifier *Bluno*. Your Arduino is ready to send data through BLE.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluetooth_manager.png" width="300" height="220"></p>
+ 
+
 ## 2. Configure the Raspberry Pi
+
+
 ## 3. Transmit data through BLE
 ## 4. Precautions
