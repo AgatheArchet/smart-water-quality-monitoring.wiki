@@ -57,8 +57,19 @@ The Raspberry Pi must be configurated to allow BLE connections. Normally, like c
 ### Install BlueZ and bluepy libraries
 
 The ***adafruit*** website already offers a very clear tutorial to install the Linux library BlueZ at this link:   https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation   
-It explains how to set up BlueZ on a Raspberry Pi, how to set up the Bluetooth and automatically enabling it, and how to enable BLE on the Raspberry Pi.
-
+To summarize it :  
+1. Download source
+2. Install dependencies
+* sudo apt-get update
+* sudo apt-get install -y libusb-dev libdbus-1-dev libglib2.0-devlibudev-dev libical-dev libreadline-dev
+3. Compile and install BlueZ
+4. Set up BlueZ service
+* sudo systemctl start bluetooth
+* systemctl status bluetooth
+* sudo systemctl stop bluetooth
+5. Enable Bluetooth Low Energy features
+* Edit /lib/systemd/system/bluetooth.service to enable experimental features
+* Restart BlueZ service
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
