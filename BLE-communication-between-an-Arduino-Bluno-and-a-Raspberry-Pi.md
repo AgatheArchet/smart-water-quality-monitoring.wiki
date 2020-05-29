@@ -44,9 +44,9 @@ The Arduino Bluno needs to act as a *peripheral* (equivalent to a server) during
 * AT+UART=115200 (to set the baud rate of UART, 115200 is recommended for BLE transmissions)
 * AT+SETTING=DEFPERIPHERAL (to set the last settings)   
 
-We can check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.
-6. Exit AT mode with the "AT+EXIT" command.
-7. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on your phone or your computer, you should be able to detect the Arduino Bluno with its MAC address or its identifier *Bluno*. Your Arduino is ready to send data through BLE.
+We can check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.   
+6. Exit AT mode with the "AT+EXIT" command.   
+7. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on your phone or your computer, you should be able to detect the Arduino Bluno with its MAC address or its identifier *Bluno*. Your Arduino is ready to send data through BLE.   
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluetooth_manager.png" width="300" height="220"></p>
  
