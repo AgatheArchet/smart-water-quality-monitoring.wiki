@@ -60,15 +60,17 @@ The ***adafruit*** website already offers a very clear tutorial on how to instal
 To summarize it :  
 1. Download source
 2. Install dependencies
-  ```
-  $ sudo apt-get update
-  $ sudo apt-get install -y libusb-dev libdbus-1-dev libglib2.0-devlibudev-dev libical-dev libreadline-dev
-  ```
+```
+$ sudo apt-get update
+$ sudo apt-get install -y libusb-dev libdbus-1-dev libglib2.0-devlibudev-dev libical-dev libreadline-dev
+```
 3. Compile and install BlueZ
 4. Set up BlueZ service
-  $ sudo systemctl start bluetooth
-  $ systemctl status bluetooth
-  $ sudo systemctl stop bluetooth
+```
+$ sudo systemctl start bluetooth
+$ systemctl status bluetooth
+$ sudo systemctl stop bluetooth
+```
 5. Enable Bluetooth Low Energy features
   * Edit /lib/systemd/system/bluetooth.service to enable experimental features
   * Restart BlueZ service
