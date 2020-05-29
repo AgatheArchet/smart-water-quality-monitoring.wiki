@@ -28,6 +28,9 @@ The Arduino Bluno needs to act as a *peripheral* (equivalent to a server) during
 1. Open the WaterMonitor.ino file in WaterMonitor folder.
 2. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. On the IDE, select Arduino Uno in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, the red LED of the Arduino Bluno should be on (PWR).
 3. Open the Serial Monitor (icon in the upper right corner), set the baud rate to 115200, select the "No line ending" option, enter "+++" in the command bar and click on send. A message "You enter AT mode" should appear.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/AT_mode_enter.png" width="325" height="225"></p>
+
 4. From now and for the next steps, select the "Both NL & CR" option. You are now able to change the main settings of the Arduino Bluno.
 
 ## 2. Configure the Raspberry Pi
