@@ -8,8 +8,7 @@ The measurements and time can be sent from the Arduino Bluno through Bluetooth L
 * Arduino IDE on your computer
 * 1 Arduino Bluno (DFRobot Bluno = Uno + BLE integrated module)
 * 1 USB-micro USB cable which ALLOWS data transmission
-* 1 Raspberry Pi 3B+ (or maybe another model with a BLE integrated/additional module)
-* 1 Micro-SD card
+* 1 Raspberry Pi 3B+ (or maybe another model with a BLE integrated/additional module), working on a Linux Kernel* 1 Micro-SD card for the Raspberry Pi
 * 1 Power supply for the Raspberry Pi (cable, battery, etc.)
 
 > This wiki assumes you have already read the **Measurements with Arduino Bluno** wiki section.
@@ -53,13 +52,13 @@ We can check if each order has been correctly processed with the commands (to en
 
 ## 2. Configure the Raspberry Pi
 
-> This section assumes you have a Raspberry Pi 3B+ (or superior) working with a Linux kernel, and a BLE integrated/additional module.
-
 The Raspberry Pi must be configurated to allow BLE connections. Normally, like computers, it automatically acts as a *central* device.
 
 ### Install BlueZ and bluepy libraries
 
-The ***adafruit*** website already offers a very clear tutorial to install the Linux library BlueZ at this link: https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation. 
+The ***adafruit*** website already offers a very clear tutorial to install the Linux library BlueZ at this link:   https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation   
+It explains how to set up BlueZ on a Raspberry Pi, how to set up the Bluetooth and automatically enabling it, and how to enable BLE on the Raspberry Pi.
+
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
