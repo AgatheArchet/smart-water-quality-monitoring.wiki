@@ -43,7 +43,8 @@ Some settings need to be made on the Arduino Bluno, to make it act as a *periphe
 * AT+UART=115200 (to set the baud rate of UART, 115200 is recommended for BLE transmissions)
 * AT+SETTING=DEFPERIPHERAL (to set the last settings)   
 
-It is preferable to check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.     
+It is preferable to check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.   
+    
 6. Exit AT mode with the "AT+EXIT" command.   
 7. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on a phone or a computer, the Arduino Bluno should be detected with its MAC address or its identifier *Bluno*. The Arduino is now ready to send data through BLE.   
 
@@ -73,7 +74,7 @@ $ sudo systemctl stop bluetooth
 5. Enable Bluetooth Low Energy features
   * Edit /lib/systemd/system/bluetooth.service to enable experimental features
   * Restart BlueZ service
-6. If the Raspberry if correctly configured, the command *systemctl status bluetooth* should give:
+6. If the Raspberry is correctly configured, the command *systemctl status bluetooth* should give:
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/raspberry_bluetoth_status.png" width="600" height="200"></p>
 
@@ -94,7 +95,7 @@ or
 $ sudo pip3 install bluepy                              //python3.6
 ```
 
-### MAC address and first use of bluepy
+### MAC address and the first use of bluepy
 
 If the MAC address of the Arduino Bluno is unknown, try to detect it with *hcitool* command: 
 ```
