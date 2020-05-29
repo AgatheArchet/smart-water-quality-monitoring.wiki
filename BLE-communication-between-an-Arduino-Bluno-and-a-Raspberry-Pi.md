@@ -70,6 +70,19 @@ To summarize it :
 5. Enable Bluetooth Low Energy features
   * Edit /lib/systemd/system/bluetooth.service to enable experimental features
   * Restart BlueZ service
+6. If the Raspberry if correctly configured, the command *systemctl status bluetooth* should give:
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluetooth_manager.png" width="600" height="20"></p>
+
+> In addition, installing *blueman* application may help for quick checks in graphical mode. 
+
+To install and check the bluepy library on the Raspberry Pi:
+
+1. Install dependencies with : *sudo apt-get install python-pip libglib2.0-dev* for python2.7 or *sudo apt-get install python-pip3 libglib2.0-dev* for python 3.6.
+2. Install bluepy from the package : *sudo pip install bluepy* or *sudo pip3 install bluepy*
+3. If the MAC address of the Arduino Bluno is unknown, try to detect it with hcitool : *sudo hcitool lescan*
+4. Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your python packages are stored). and enter : python btle.py <MAC-address> or python3 btle.py <MAC-address>.
+
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
