@@ -81,7 +81,7 @@ $ sudo systemctl stop bluetooth
 
 To install and check the bluepy library on the Raspberry Pi:
 
-1. Install dependencies : *
+1. Install dependencies : 
 ```
 $ sudo apt-get install python-pip libglib2.0-dev        //python2.7
  or 
@@ -103,6 +103,8 @@ $ python btle.py <MAC-address>                          //python2.7
 or 
 $ python3 btle.py <MAC-address>                         //python3.6
 ```
+
+The output should be : 
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
