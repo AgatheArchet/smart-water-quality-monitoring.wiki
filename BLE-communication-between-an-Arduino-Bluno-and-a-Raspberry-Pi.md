@@ -81,7 +81,12 @@ $ sudo systemctl stop bluetooth
 
 To install and check the bluepy library on the Raspberry Pi:
 
-1. Install dependencies with : *sudo apt-get install python-pip libglib2.0-dev* for python2.7 or *sudo apt-get install python-pip3 libglib2.0-dev* for python 3.6.
+1. Install dependencies : *
+```
+$ sudo apt-get install python-pip libglib2.0-dev
+ or 
+$ sudo apt-get install python-pip3 libglib2.0-dev
+```
 2. Install bluepy from the package : *sudo pip install bluepy* or *sudo pip3 install bluepy*
 3. If the MAC address of the Arduino Bluno is unknown, try to detect it with hcitool : *sudo hcitool lescan*
 4. Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your python packages are stored). and enter : python btle.py <MAC-address> or python3 btle.py <MAC-address>.
