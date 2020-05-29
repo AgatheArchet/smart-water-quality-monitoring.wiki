@@ -28,25 +28,25 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 
 ### Connecting all elements :
 0. Add the IO expansion shield on the Arduino Bluno.  
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_0_bluno_and_shield.jpg" width="325" height="225">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_1_shield_on_bluno.jpg" width="325" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_0_bluno_and_shield.jpg" width="325" height="225">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_1_shield_on_bluno.jpg" width="325" height="225"></p>
 
 1. Connect the pH module: plug the white end of the analog ("blue-red-black") cable to the pH data transfer board, and its black end to port A2 of the Bluno. The pH circuit board is now connected.  
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_2_ph_sensor.jpg" width="325" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_2_ph_sensor.jpg" width="325" height="225"></p>
 
 2. Connect the EC module: plug the white end of the analog ("blue-red-black") cable to the analog signal isolator module (MCU side), and its black end to port A1.  
 3. Plug one end of the "orange-red-black" cable to the EC circuit board, and the other end to the IN terminal of the isolation module (sensor side). The EC circuit board is now connected. 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_3_ec_sensor.jpg" width="325" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_3_ec_sensor.jpg" width="325" height="225"></p>
 
 4. Connect the Real-Time Clock (RTC) module: Plug the white end of the I2C 4-pins ("blue-green-red-black") cable to RTC, and its black end to the blue I2C interface.  
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_4_rtc_module.jpg" width="325" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_4_rtc_module.jpg" width="325" height="225"></p>
 
 5. Connect the micro-SD card module to the blue SD card slot. When inserted, the SD card should be pointing outwards the Arduino.  
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_5_sdcard_module.jpg" width="325" height="225"> 
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_5_sdcard_module_on.jpg" width="325" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_5_sdcard_module.jpg" width="325" height="225"> 
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_5_sdcard_module_on.jpg" width="325" height="225"></p>
 
 6. All sensors are connected.
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/arduino_preparation_6_final.jpg" width="325" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/arduino_preparation_6_final.jpg" width="325" height="225"></p>
 
 > The probes here are not directly connected to preserve them when they are not used. The manufacturer advises to not plug the probes to their circuit boards for too long when the Arduino board is not powered. The code still works without connecting the probes.
 
@@ -69,14 +69,14 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 6. Finally, open the Serial Monitor (icon in the upper right corner), set the baud rate to 115200, and select the  "BOTH NL & CR" option. It is recommended to check the *Autoscroll* box for better readability.  
 7. The measures and the current date should appear, they are directly saved on the SD card every 2 secs. 
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/Serial_monitor.png" width="535" height="305"></p> 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/Serial_monitor.png" width="535" height="305"></p> 
 
 ## 3. Calibrating the probes
 
 According to the manufacturer, the probes can reasonably be calibrated every month. When the Arduino Bluno board is powered and the Serial Monitor opened, the measurements by default take into account previous calibrated values. These values are indicated in first lines printed to Serial Monitor. Calibration can be made at any time, one probe at a time, as long as the code is working on the Arduino board and Serial Monitor is opened. As a precaution, connect the Arduino first and then connect the probes to their associated circuit boards. When finished, disconnect the probes first and then disconnect the Arduino board.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ec.jpg" width="320" height="240">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ph.jpg" width="320" height="240"></p> 
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/experimental_set_up_ph.jpg" width="320" height="240"></p> 
 
 >  The calibration may be more accurate by also printing the raw voltages (available with the *calibration debugging* code).
 
@@ -90,7 +90,7 @@ According to the manufacturer, the probes can reasonably be calibrated every mon
 * CALEC: calibrates the EC probe when plunged into one of the buffer solutions (with EC of 1413 µS/cm or 12.88 mS/cm). It automatically detects which solution is used.  
 * EXITEC: quits the EC calibration mode and saves the calibrated values (only if all buffer solutions have been used !).  
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/calibration_ph_4.png" width="360" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/calibration_ph_4.png" width="360" height="225"></p>
 
 > Note: if only one buffer solution has been used, or if EXIT-- command have not been sent, calibration will fail.  
 
