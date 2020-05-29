@@ -83,14 +83,26 @@ To install and check the bluepy library on the Raspberry Pi:
 
 1. Install dependencies : *
 ```
-$ sudo apt-get install python-pip libglib2.0-dev    //python2.7
+$ sudo apt-get install python-pip libglib2.0-dev        //python2.7
  or 
-$ sudo apt-get install python-pip3 libglib2.0-dev   //python3.6
+$ sudo apt-get install python-pip3 libglib2.0-dev       //python3.6
 ```
-2. Install bluepy from the package : *sudo pip install bluepy* or *sudo pip3 install bluepy*
-3. If the MAC address of the Arduino Bluno is unknown, try to detect it with hcitool : *sudo hcitool lescan*
-4. Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your python packages are stored). and enter : python btle.py <MAC-address> or python3 btle.py <MAC-address>.
-
+2. Install bluepy from the package : 
+```
+$ sudo pip install bluepy                               //python2.7
+or 
+$ sudo pip3 install bluepy                              //python3.6
+```
+3. If the MAC address of the Arduino Bluno is unknown, try to detect it with *hcitool* command: 
+```
+$ sudo hcitool lescan
+```
+4. Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your python packages are stored), and enter : 
+```
+$ python btle.py <MAC-address>                          //python2.7
+or 
+$ python3 btle.py <MAC-address>                         //python3.6
+```
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
