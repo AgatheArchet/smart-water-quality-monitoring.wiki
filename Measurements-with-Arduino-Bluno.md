@@ -7,7 +7,7 @@ The Arduino Bluno board must meet two objectives: obtaining and processing data 
 - [1. Prepare the Arduino Bluno](#1-prepare-the-arduino-bluno)
 - [2. Upload the code through Arduino IDE](#2-upload-the-code-through-arduino-ide)
 - [3. Calibrating the probes](#3-calibrating-the-probes)
-- [4. Precaution with the probes](#4-precaution-with-the-probes)
+- [4. Precautions with the probes](#4-precautions-with-the-probes)
 
 
 ## 1. Prepare the Arduino Bluno
@@ -94,7 +94,7 @@ According to the manufacturer, the probes can reasonably be calibrated every mon
 
 > Note: if only one buffer solution has been used, or if EXIT-- command have not been sent, calibration will fail.  
 
-## 4. Precaution with the probes
+## 4. Precautions with the probes
 
 * As a precaution, connect the Arduino first and then connect the probes to their associated circuit boards. When finished, disconnect the probes first and then disconnect the Arduino board.  
 * Preferably connect the probes only when needed (measurements or calibration) to extend their lifetime.  
