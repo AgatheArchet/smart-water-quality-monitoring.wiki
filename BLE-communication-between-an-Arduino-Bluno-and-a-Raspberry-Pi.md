@@ -29,11 +29,11 @@ Some settings need to be made on the Arduino Bluno, to make it act as a *periphe
 2. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. On the IDE, select Arduino Uno in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, the red LED of the Arduino Bluno should be on (PWR).
 3. Open the Serial Monitor (icon in the upper right corner), set the baud rate to 115200, select the "*No line ending*" option, enter "+++" in the command bar and click on send. A "*You enter AT mode*" message should appear.
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/AT_mode_enter.png" width="600" height="200"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/AT_mode_enter.png" width="550" height="200"></p>
 
 4. From now and for the next steps, select the "Both NL & CR" option. You are now able to change the main settings of the Arduino Bluno. All commands for AT mode are available at this link https://wiki.dfrobot.com/Bluno_SKU_DFR0267#Bluno_Basic_Demo. To know the MAC address of your device, since it is essential for BLE transmission, enter the command "AT+MAC=?" in the command bar to directly ask it to the Arduino. In my case, the MAC address is C8:DF:84:24:27:F6.
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/MAC_address.png" width="600" height="200"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/MAC_address.png" width="550" height="200"></p>
 
 5. Enter the following commands in the command bar to set up correctly the Arduino as a BLE *peripheral*:
 * AT+FSM=FSM_TRANS_USB_COM_BLE (to set a BLE transparent transmission)
@@ -105,6 +105,7 @@ $ python3 btle.py <MAC-address>                         //python3.6
 ```
 
 The output should be : 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluno_ble_architecture.png" width="640" height="920"></p>
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
