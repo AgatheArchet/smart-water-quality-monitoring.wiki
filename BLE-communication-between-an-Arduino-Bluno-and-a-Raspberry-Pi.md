@@ -28,15 +28,15 @@ Some settings need to be made on the Arduino Bluno, to make it act as a *periphe
 1. Open the *WaterMonitor.ino* file in *WaterMonitor* folder. Copy and paste the *bluetooth sending debugging* code among those proposed at the end of the WaterMonitor.ino file into the main loop. Be sure to paste it inside the *if(millis()-updateTime > XXXX)* condition.
 2. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. On the IDE, select Arduino Uno in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, the red LED of the Arduino Bluno should be on (PWR).
 3. Click on the *Verify* button, and if successful on the *Upload* button (icons just below File/Edit/Sketch in the upper left corner). 
-3. Open the *Serial Monitor* (icon in the upper right corner), set the baud rate to 115200, select the "*No line ending*" option, enter "+++" in the command bar and click on send. A "*You enter AT mode*" message should appear.
+4. Open the *Serial Monitor* (icon in the upper right corner), set the baud rate to 115200, select the "*No line ending*" option, enter "+++" in the command bar and click on send. A "*You enter AT mode*" message should appear.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/AT_mode_enter.png" width="500" height="200"></p>
 
-4. From now and for the next steps, select the "Both NL & CR" option. You are now able to change the main settings of the Arduino Bluno. All commands for AT mode are available at this link https://wiki.dfrobot.com/Bluno_SKU_DFR0267#Bluno_Basic_Demo. To know the MAC address of your device, since it is essential for BLE transmission, enter the command "AT+MAC=?" in the command bar to directly ask it to the Arduino. In my case, the MAC address is C8:DF:84:24:27:F6.
+5. From now and for the next steps, select the "Both NL & CR" option. You are now able to change the main settings of the Arduino Bluno. All commands for AT mode are available at this link https://wiki.dfrobot.com/Bluno_SKU_DFR0267#Bluno_Basic_Demo. To know the MAC address of your device, since it is essential for BLE transmission, enter the command "AT+MAC=?" in the command bar to directly ask it to the Arduino. In my case, the MAC address is C8:DF:84:24:27:F6.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/MAC_address.png" width="500" height="200"></p>
 
-5. Enter the following commands in the command bar to set up correctly the Arduino as a BLE *peripheral*:
+6. Enter the following commands in the command bar to set up correctly the Arduino as a BLE *peripheral*:
 * AT+FSM=FSM_TRANS_USB_COM_BLE (to set a BLE transparent transmission)
 * AT+ROLE=ROLE_PERIPHERAL (to set the Arduino as a BLE peripheral device)
 * AT+MIN_INTERVAL=10 (to change the minimum connection interval, here adapted for PC and Android)
@@ -46,8 +46,8 @@ Some settings need to be made on the Arduino Bluno, to make it act as a *periphe
 
 It is preferable to check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.   
     
-6. Exit AT mode with the "AT+EXIT" command.   
-7. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on a phone or a computer, the Arduino Bluno should be detected with its MAC address or its identifier *Bluno*. The Arduino is now ready to send data through BLE.   
+7. Exit AT mode with the "AT+EXIT" command.   
+8. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on a phone or a computer, the Arduino Bluno should be detected with its MAC address or its identifier *Bluno*. The Arduino is now ready to send data through BLE.   
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluetooth_manager.png" width="300" height="220"></p>
  
