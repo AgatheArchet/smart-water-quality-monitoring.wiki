@@ -27,7 +27,8 @@ Some settings need to be made on the Arduino Bluno, to make it act as a *periphe
 0. Open your Arduino IDE application.
 1. Open the *WaterMonitor.ino* file in *WaterMonitor* folder. Copy and paste the *bluetooth sending debugging* code among those proposed at the end of the WaterMonitor.ino file into the main loop. Be sure to paste it inside the *if(millis()-updateTime > XXXX)* condition.
 2. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. On the IDE, select Arduino Uno in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, the red LED of the Arduino Bluno should be on (PWR).
-3. Open the Serial Monitor (icon in the upper right corner), set the baud rate to 115200, select the "*No line ending*" option, enter "+++" in the command bar and click on send. A "*You enter AT mode*" message should appear.
+3. Click on the *Verify* button, and if successful on the *Upload* button (icons just below File/Edit/Sketch in the upper left corner). 
+3. Open the *Serial Monitor* (icon in the upper right corner), set the baud rate to 115200, select the "*No line ending*" option, enter "+++" in the command bar and click on send. A "*You enter AT mode*" message should appear.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/AT_mode_enter.png" width="500" height="200"></p>
 
