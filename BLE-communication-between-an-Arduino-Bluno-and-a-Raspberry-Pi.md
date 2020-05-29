@@ -56,8 +56,7 @@ The Raspberry Pi must be configurated to allow BLE connections. Normally, like c
 
 ### Install BlueZ and bluepy libraries
 
-The ***adafruit*** website already offers a very clear tutorial on how to install the Linux library BlueZ at this link:   https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation   
-To summarize it :  
+The ***adafruit*** website already offers a very clear tutorial on how to install the Linux library BlueZ at this link:   https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation. To summarize it :  
 1. Download source
 2. Install dependencies
 ```
