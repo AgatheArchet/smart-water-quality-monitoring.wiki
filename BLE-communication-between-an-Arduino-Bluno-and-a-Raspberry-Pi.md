@@ -93,11 +93,14 @@ $ sudo pip install bluepy                               //python2.7
 or 
 $ sudo pip3 install bluepy                              //python3.6
 ```
-3. If the MAC address of the Arduino Bluno is unknown, try to detect it with *hcitool* command: 
+
+### MAC address and first use of bluepy
+
+If the MAC address of the Arduino Bluno is unknown, try to detect it with *hcitool* command: 
 ```
 $ sudo hcitool lescan
 ```
-4. Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your python packages are stored), and enter : 
+Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your python packages are stored), and enter : 
 ```
 $ python btle.py <MAC-address>                          //python2.7
 or 
