@@ -25,15 +25,24 @@ The measurements and time can be sent from the Arduino Bluno through Bluetooth L
 The Arduino Bluno needs to act as a *peripheral* (equivalent to a server) during the BLE transmission. 
 
 0. Open your Arduino IDE application.
-1. Open the WaterMonitor.ino file in WaterMonitor folder.
+1. Open the *WaterMonitor.ino* file in *WaterMonitor* folder.
 2. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. On the IDE, select Arduino Uno in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, the red LED of the Arduino Bluno should be on (PWR).
-3. Open the Serial Monitor (icon in the upper right corner), set the baud rate to 115200, select the "No line ending" option, enter "+++" in the command bar and click on send. A message "You enter AT mode" should appear.
+3. Open the Serial Monitor (icon in the upper right corner), set the baud rate to 115200, select the "*No line ending*" option, enter "+++" in the command bar and click on send. A "*You enter AT mode*" message should appear.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/AT_mode_enter.png" width="600" height="200"></p>
 
-4. From now and for the next steps, select the "Both NL & CR" option. You are now able to change the main settings of the Arduino Bluno. All commands for AT mode are available at this link https://wiki.dfrobot.com/Bluno_SKU_DFR0267#Bluno_Basic_Demo. As we need the MAC address of this device later, enter the command "AT+MAC=?" in the command bar to directly ask the Arduino. In my case, the MAC address is : C8:DF:84:24:27:F6.
+4. From now and for the next steps, select the "Both NL & CR" option. You are now able to change the main settings of the Arduino Bluno. All commands for AT mode are available at this link https://wiki.dfrobot.com/Bluno_SKU_DFR0267#Bluno_Basic_Demo. To know the MAC address of your device, since it is essential for BLE transmission, enter the command "AT+MAC=?" in the command bar to directly ask it to the Arduino. In my case, the MAC address is C8:DF:84:24:27:F6.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/MAC_address.png" width="600" height="200"></p>
+
+5. Enter the following commands in the command bar to set up correctly the Arduino as a BLE *peripheral*:
+* AT+FSM=FSM_TRANS_USB_COM_BLE (to set a BLE transparent transmission)
+* AT+ROLE=ROLE_PERIPHERAL (to set the Arduino as a BLE peripheral device)
+* AT+MIN_INTERVAL=10 (to change the minimum connection interval, here adapted for PC and Android)
+* AT+MAX_INTERVAL=10 (to change the maximum connection interval, here adapted for PC and Android)
+* AT+UART=115200 (to set the baud rate of UART, 115200 is recommended for BLE transmissions)
+* AT+SETTING=DEFPERIPHERAL (to set the last settings)
+We can check if each order has been correctly processed with the (separate) commands: AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.
 
 ## 2. Configure the Raspberry Pi
 ## 3. Transmit data through BLE
