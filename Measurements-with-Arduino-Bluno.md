@@ -64,7 +64,7 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 1. Open *WaterMonitor.ino* file in *WaterMonitor* folder.  
 2. OneWire library may be missing. Go in Tools > Manage Libraries... and search for the OneWire library with its latest version.   
 3. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. Select *Arduino Uno* in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, the red LED of the Arduino Bluno should be on (PWR).
-4. Copy and paste a code among those proposed at the end of the *WaterMonitor.ino* file, for example, *Serial debugging" or "calibration debugging* parts. Be sure to paste it inside the *if(millis()-updateTime > XXXX)* condition.
+4. Copy and paste a code among those proposed at the end of the *WaterMonitor.ino* file, for example, *Serial debugging or calibration debugging* parts. Be sure to paste it inside the *if(millis()-updateTime > XXXX)* condition.
 5. Click on *Verify* button, and if successful on *Upload* button (icons just below File/Edit/Sketch in the upper left corner).  
 6. Finally, open the Serial Monitor (icon in the upper right corner), set the baud rate to 9600 and, "BOTH NL & CR" option. It is recommended to check *Autoscroll* box for better readability.  
 7. The measures and the current date should appear, they are directly saved on the SD card every 2 secs. 
@@ -73,7 +73,7 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 
 ## 3. Calibrating the probes
 
-According to the manufacturer, the probes can reasonably be calibrated every month. When the Arduino Bluno board is powered and the Serial Monitor opened, the measurements take into account previous calibrated values by default. These values are indicated in first lines printed to Serial Monitor. Calibration can be made at any time, one probe at a time, as long as the code is working on the Arduino board and Serial Monitor is opened. As a precaution, connect the Arduino first and then connect the probes to their associated circuit boards. When finished, disconnect the probes first and then disconnect the Arduino board.
+According to the manufacturer, the probes can reasonably be calibrated every month. When the Arduino Bluno board is powered and the Serial Monitor opened, the measurements take into account previous calibrated values by default. These values are indicated in first lines printed to Serial Monitor. Calibration can be made at any time, one probe at a time, as long as the code is working on the Arduino board and Serial Monitor is opened. As a precaution, connect the Arduino first and then connect the probes to their associated circuit boards. The calibration may be more accurate by also printing the raw voltages (available with the *calibration debugging* code).  When finished, disconnect the probes first and then disconnect the Arduino board.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ec.jpg" width="320" height="240">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pic/experimental_set_up_ph.jpg" width="320" height="240"></p> 
