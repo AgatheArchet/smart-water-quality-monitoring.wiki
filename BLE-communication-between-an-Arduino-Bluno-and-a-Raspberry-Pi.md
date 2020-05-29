@@ -43,9 +43,9 @@ Some settings need to be made on the Arduino Bluno, to make it act as a *periphe
 * AT+UART=115200 (to set the baud rate of UART, 115200 is recommended for BLE transmissions)
 * AT+SETTING=DEFPERIPHERAL (to set the last settings)   
 
-We can check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.   
+It is preferable to check if each order has been correctly processed with the commands (to enter separately): AT+FSM=?, AT+ROLE=?, AT+MIN_INTERVAL=?, AT+MAX_INTERVAL=?, AT+UART=?, AT+SETTING=?.     
 6. Exit AT mode with the "AT+EXIT" command.   
-7. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on your phone or your computer, you should be able to detect the Arduino Bluno with its MAC address or its identifier *Bluno*. Your Arduino is ready to send data through BLE.   
+7. Check if your Arduino Bluno is recognized by other devices. By enabling the Bluetooth on a phone or a computer, the Arduino Bluno should be detected with its MAC address or its identifier *Bluno*. The Arduino is now ready to send data through BLE.   
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluetooth_manager.png" width="300" height="220"></p>
  
@@ -60,16 +60,16 @@ The ***adafruit*** website already offers a very clear tutorial to install the L
 To summarize it :  
 1. Download source
 2. Install dependencies
-* sudo apt-get update
-* sudo apt-get install -y libusb-dev libdbus-1-dev libglib2.0-devlibudev-dev libical-dev libreadline-dev
+  * sudo apt-get update
+  * sudo apt-get install -y libusb-dev libdbus-1-dev libglib2.0-devlibudev-dev libical-dev libreadline-dev
 3. Compile and install BlueZ
 4. Set up BlueZ service
-* sudo systemctl start bluetooth
-* systemctl status bluetooth
-* sudo systemctl stop bluetooth
+  * sudo systemctl start bluetooth
+  * systemctl status bluetooth
+  * sudo systemctl stop bluetooth
 5. Enable Bluetooth Low Energy features
-* Edit /lib/systemd/system/bluetooth.service to enable experimental features
-* Restart BlueZ service
+  * Edit /lib/systemd/system/bluetooth.service to enable experimental features
+  * Restart BlueZ service
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
