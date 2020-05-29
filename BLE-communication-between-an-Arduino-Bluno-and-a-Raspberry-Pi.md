@@ -105,7 +105,7 @@ $ python3 btle.py <MAC-address>                         //python3.6
 ```
 
 The output should be : 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluno_ble_architecture.png" width="640" height="920"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluno_ble_architecture.png" width="920" height="640"></p>
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
