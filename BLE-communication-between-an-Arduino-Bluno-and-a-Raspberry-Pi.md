@@ -1,3 +1,5 @@
+# Wiki: BLE communication between an Arduino Bluno and a Raspberry Pi
+
 The measurements and time can be sent from the Arduino Bluno through Bluetooth Low Energy and can be received by the Raspberry Pi 3 B+. The first device plays the peripheral role, the second one plays the central role. This part indicates how to make these two devices communicate via BLE.
 
 ### Material needed
