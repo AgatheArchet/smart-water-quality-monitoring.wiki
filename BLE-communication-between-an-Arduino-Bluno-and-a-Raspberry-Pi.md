@@ -11,7 +11,7 @@ The measurements and time can be sent from the Arduino Bluno through Bluetooth L
 * 1 Micro-SD card
 * 1 Power supply for the Raspberry Pi (cable, battery, etc.)
 
-> This wiki assumes you have already read the **Measurements with Arduino Bluno** wiki section, but it is not compulsory if you change the transmitted data.
+> This wiki assumes you have already read the **Measurements with Arduino Bluno** wiki section.
 
 #### Table of contents
 
@@ -21,6 +21,15 @@ The measurements and time can be sent from the Arduino Bluno through Bluetooth L
 - [4. Precautions](#4-precautions)
 
 ## 1. Configure the Arduino Bluno 
+
+The Arduino Bluno needs to act as a *peripheral* (equivalent to a server) during the BLE transmission. 
+
+0. Open your Arduino IDE application.
+1. Open the WaterMonitor.ino file in WaterMonitor folder.
+2. Connect the Arduino Bluno Board with the USB-micro USB cable to your computer. On the IDE, select Arduino Uno in Tools > Board. The IDE may set automatically the port in Tools > Port, otherwise select the correct port. When connected, the red LED of the Arduino Bluno should be on (PWR).
+3. Open the Serial Monitor (icon in the upper right corner), set the baud rate to 115200, select the "No line ending" option, enter "+++" in the command bar and click on send. A message "You enter AT mode" should appear.
+4. From now and for the next steps, select the "Both NL & CR" option. You are now able to change the main settings of the Arduino Bluno.
+
 ## 2. Configure the Raspberry Pi
 ## 3. Transmit data through BLE
 ## 4. Precautions
