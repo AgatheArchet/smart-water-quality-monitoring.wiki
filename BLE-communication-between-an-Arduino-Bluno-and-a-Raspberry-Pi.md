@@ -23,7 +23,7 @@ The measurements and time can be sent from the Arduino Bluno through Bluetooth L
 
 ## 1. Configure the Arduino Bluno 
 
-The Arduino Bluno needs to act as a *peripheral* (equivalent to a server) during the BLE transmission. 
+Some settings need to be made on the Arduino Bluno, to make it act as a *peripheral* (equivalent to a server) during the BLE transmission. 
 
 0. Open your Arduino IDE application.
 1. Open the *WaterMonitor.ino* file in *WaterMonitor* folder. Copy and paste the *bluetooth sending debugging* code among those proposed at the end of the WaterMonitor.ino file into the main loop. Be sure to paste it inside the *if(millis()-updateTime > XXXX)* condition.
@@ -53,6 +53,13 @@ We can check if each order has been correctly processed with the commands (to en
 
 ## 2. Configure the Raspberry Pi
 
+> This section assumes you have a Raspberry Pi 3B+ (or superior) working with a Linux kernel, and a BLE integrated/additional module.
+
+The Raspberry Pi must be configurated to allow BLE connections. Normally, like computers, it automatically acts as a *central* device.
+
+### Install BlueZ and bluepy libraries
+
+The ***adafruit*** website already offers a very clear tutorial to install the Linux library BlueZ at this link: https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation. 
 
 ## 3. Transmit data through BLE
 ## 4. Precautions
