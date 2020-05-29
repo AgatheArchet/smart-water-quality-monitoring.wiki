@@ -75,7 +75,7 @@ $ sudo systemctl stop bluetooth
   * Restart BlueZ service
 6. If the Raspberry if correctly configured, the command *systemctl status bluetooth* should give:
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluetooth_manager.png" width="600" height="20"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/raspberry_bluetoth_status.png" width="600" height="200"></p>
 
 > In addition, installing *blueman* application may help for quick checks in graphical mode. 
 
