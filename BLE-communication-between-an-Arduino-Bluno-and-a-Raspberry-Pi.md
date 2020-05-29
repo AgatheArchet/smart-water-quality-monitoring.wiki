@@ -83,9 +83,9 @@ To install and check the bluepy library on the Raspberry Pi:
 
 1. Install dependencies : *
 ```
-$ sudo apt-get install python-pip libglib2.0-dev
+$ sudo apt-get install python-pip libglib2.0-dev    //python2.7
  or 
-$ sudo apt-get install python-pip3 libglib2.0-dev
+$ sudo apt-get install python-pip3 libglib2.0-dev   //python3.6
 ```
 2. Install bluepy from the package : *sudo pip install bluepy* or *sudo pip3 install bluepy*
 3. If the MAC address of the Arduino Bluno is unknown, try to detect it with hcitool : *sudo hcitool lescan*
