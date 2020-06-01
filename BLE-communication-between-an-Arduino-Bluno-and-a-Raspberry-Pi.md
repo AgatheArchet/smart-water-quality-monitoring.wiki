@@ -233,5 +233,6 @@ if __name__=='__main__':
         bluno.disconnect()
 ```
 4. Use Ctrl+C to properly disconnect the Arduino when finished. The green "LINK" led should then be off. Otherwise, disconnect the Arduino from its power supply. It is not possible to connect again via BLE if the device is not disconnected.
+5. To directly get the data from the sensors, upload the *WaterMonitor.ino* file from the *WaterMonitor* folder with the *bluetooth sending debugging* part (among the codes proposed at the end of the script) to the Arduino Bluno. On the Raspberry, replace the previous python code with the ble_interface.py script from the RaspberryBleRos folder. Replace the data as explained above and run the code.
 
 ## 4. Precautions
