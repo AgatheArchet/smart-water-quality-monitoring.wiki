@@ -140,7 +140,7 @@ At this step, the Arduino Bluno and the Raspberry Pi should know which role to p
 
 ### Introduction of the devices
 
-As a safety measure, the BLE devices may need to be introduced once with the following commands (it can also be done with graphic tools like blueman) :
+As a safety measure, the Raspberry Pi may need to be introduced to the Arduin Bluno with the following commands (it can also be done with graphic tools like blueman) :
 ```
 $ bluetoothctl
 $ power on
