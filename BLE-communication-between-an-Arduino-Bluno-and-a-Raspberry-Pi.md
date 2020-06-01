@@ -2,6 +2,13 @@
 
 The measurements and date can be sent from the Arduino Bluno and be received by the Raspberry Pi 3 B+, through Bluetooth Low Energy. The first device plays the peripheral role, the second one plays the central role. This part indicates how to make these two devices communicate via BLE.
 
+### Table of contents
+
+- [1. Configure the Arduino Bluno ](#1-configure-the-arduino-bluno)
+- [2. Configure the Raspberry Pi](#2-configure-the-raspberry-pi)
+- [3. Transmit data through BLE](#3-transmit-data-through-ble)
+- [4. Precautions](#4-precautions)
+
 ### Material needed
 
 * 1 Computer with Linux OS
@@ -13,13 +20,6 @@ The measurements and date can be sent from the Arduino Bluno and be received by 
 * 1 Power supply for the Raspberry Pi (cable, battery, etc.)
 
 > This wiki assumes you have already read the **Measurements with Arduino Bluno** wiki section.
-
-#### Table of contents
-
-- [1. Configure the Arduino Bluno ](#1-configure-the-arduino-bluno)
-- [2. Configure the Raspberry Pi](#2-configure-the-raspberry-pi)
-- [3. Transmit data through BLE](#3-transmit-data-through-ble)
-- [4. Precautions](#4-precautions)
 
 ## 1. Configure the Arduino Bluno 
 
