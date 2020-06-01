@@ -8,16 +8,17 @@ The measurements and time can be sent from the Arduino Bluno through Bluetooth L
 * Arduino IDE on your computer
 * 1 Arduino Bluno (DFRobot Bluno = Uno + BLE integrated module)
 * 1 USB-micro USB cable which ALLOWS data transmission
-* 1 Raspberry Pi 3B+ (or maybe another model with a BLE integrated/additional module), working on a Linux Kernel* 1 Micro-SD card for the Raspberry Pi
+* 1 Raspberry Pi 3B+ (or maybe another model with a BLE integrated/additional module), working on a Linux Kernel
+* 1 Micro-SD card for the Raspberry Pi
 * 1 Power supply for the Raspberry Pi (cable, battery, etc.)
 
 > This wiki assumes you have already read the **Measurements with Arduino Bluno** wiki section.
 
 #### Table of contents
 
-- [1. Configure the Arduino Bluno ](#1-prepare-the-arduino-bluno)
-- [2. Configure the Raspberry Pi](#2-upload-the-code-through-arduino-ide)
-- [3. Transmit data through BLE](#3-calibrating-the-probes)
+- [1. Configure the Arduino Bluno ](#1-configure-the-arduino-bluno)
+- [2. Configure the Raspberry Pi](#2-configure-the-raspberry-pi)
+- [3. Transmit data through BLE](#3-transmit-data-through-ble)
 - [4. Precautions](#4-precautions)
 
 ## 1. Configure the Arduino Bluno 
@@ -54,9 +55,23 @@ It is preferable to check if each order has been correctly processed with the co
 
 ## 2. Configure the Raspberry Pi
 
-The Raspberry Pi must be configurated to allow BLE connections. Normally, like computers, it automatically acts as a *central* device.
+The Raspberry Pi must be configurated to allow BLE connections. Normally, like computers, it automatically acts as a *central* device. All the following commands and steps are entered on the Raspberry terminal. 
 
-### Install BlueZ and bluepy libraries
+### Basic installation checks
+
+First, check if the Raspberry BLE module is enabled with:  
+```
+$ sudo hciconfig
+```
+and identify if the UART Bus is in the *UP RUNNING*:
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/raspberry_hciconfig.png" width="480" height="150"></p>
+
+If for some reason it is DOWN, enable it with (with hci1 as UART bus) :
+```
+sudo hciconfig hci1 up
+```
+
+### Install BlueZ library
 
 The ***adafruit*** website already offers a very clear tutorial on how to install the Linux library BlueZ at this link:   https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation. To summarize it :  
 1. Download source
@@ -81,6 +96,8 @@ $ sudo systemctl stop bluetooth
 
 > In addition, installing *blueman* application may help for quick checks in graphical mode. 
 
+### Install bluepy library
+
 To install and check the bluepy library on the Raspberry Pi:
 
 1. Install dependencies : 
@@ -98,11 +115,12 @@ $ sudo pip3 install bluepy                              //python3.6
 
 ### MAC address and the first use of bluepy
 
-If the MAC address of the Arduino Bluno is unknown, try to detect it with *hcitool* command: 
+To get the MAC address of the Arduino Bluno alternately, it can be detected by the Raspberry Pi with *hcitool* command: 
 ```
 $ sudo hcitool lescan
 ```
-Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your python packages are stored), and enter : 
+
+Once the MAC address is known, switch to "/usr/local/lib/python2.7/dist-packages/bluepy" or "/usr/local/lib/python3.6/dist-packages/bluepy" (or at least the directory where your bluepy python library is stored), and enter : 
 ```
 $ python btle.py <MAC-address>                          //python2.7
 or 
@@ -112,7 +130,108 @@ $ python3 btle.py <MAC-address>                         //python3.6
 The output should be : 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/bluno_ble_architecture.png" width="700" height="500"></p>
 
-The below picture is the BLE architecture of the Arduino Bluno! The Raspberry Pi is now ready for the BLE transmission, and we have all the information to make the two devices communicate.  
+The below picture is the BLE architecture of the Arduino Bluno! The Raspberry Pi is now ready for the BLE transmission, and we have all the information to make the two devices communicate. 
+
+> Note: If the BLE of the Raspberry Pi is not working, verify the Bluetooth service has correctly started (*systemctl status bluetooth*), or is not interrupted. Otherwise, restarting the service may help (*sudo systemctl restart bluetooth* / *sudo systemctl stop bluetooth* and *sudo systemctl start bluetooth*).
 
 ## 3. Transmit data through BLE
+
+At this step, the Arduino Bluno and the Raspberry Pi should know which role to play during the BLE transmission.
+
+### Introduction of the devices
+
+As a safety measure, the BLE devices may need to be introduced once with the following commands (it can also be done with graphic tools like blueman) :
+```
+$ bluetoothctl
+$ power on
+$ agent on
+$ default-agent
+$ scan on
+$ trust <DEVICE-MAC-ADDRESS>
+$ pair <DEVICE-MAC-ADDRESS>
+$ connect <DEVICE-MAC-ADDRESS>
+$ exit
+```
+Here, the Arduino Bluno can communicate with the Raspberry Pi without these steps. This is certainly due to one of the modes set to the Arduino during the AT MODE configuration (AT+FSM). In other modes, pairing to the Arduino Bluno is requiring the password: 000000.
+
+### How BLE communication works 
+
+The Arduino Bluno BLE architecture previously obtained in **MAC address and the first use of bluepy** section corresponds to its GATT (*Generic Attribute Profile*). For peripheral devices like Arduino Bluno, it establishes common operations and a framework for the data transported and stored by the Attribute Protocol (AT) (communication diagram from http://tvaira.free.fr/ website):
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/bluetooth/ble_connection.png" width="338" height="149"></p>
+
+A peripheral can propose several services. Each service has a UUID (name identifier) and is composed of one or more characteristics. Each characteristic is defined with a UUID (name), a handle (channel of communication), permissions (WRITE, READ, NOTIFY, NO ANSWER, ...), and a value. Finally, to interact through BLE:
+
+* the central device (Raspberry Pi) can READ/WRITE a characteristic of the peripheral device, 
+* the peripheral device (Arduino Buno) can NOTIFY/RESPOND through a characteristic to the central device.
+
+An analysis of the Arduino Bluno GATT indicates 4 different services : 
+* Generic Access (GAP protocol)
+* Generic Attributes (GATT profile)
+* Device Information
+* dfb0 
+
+The dfb0 service is dedicated to data transmission, since it is only one who has characteristics with NOTIFY permission. More precisely, DF Robots website explains the dfb1 characteristic is used for serial communication between the devices, and that dfb2 characteristic serves for configuring the Bluno *AT MODE*.
+
+### Communication between the devices
+
+0. Connect your Arduino Bluno to a power supply. The red led (PWR) should be on, but not the green LINK or PAIR led (it means the device is already connected or is communicating through BLE). If it the case, reconnect manually your Arduino.
+1. Copy-paste the following code in a file of your Raspberry Pi.
+2. In connectToBLE() method, indicate the correct MAC address of your Arduino in *Peripheral("MAC-ADDRESS", "public")*, the correct service in *bluno.getServiceByUUID("service-name")*, and the correct characteristic to use in *svc.getCharacteristics("characteristic-name")[0]*.
+3. Run the code. The green "PAIR" led should be on, and the console should print data sent by the Arduino Bluno.
+
+```python
+import binascii
+import signal
+import sys
+from bluepy.btle import Peripheral, UUID, DefaultDelegate
+ 
+
+class SensorsDelegate(DefaultDelegate):
+    """
+    Deleguate object from bluepy library to manage notifications from the Arduino Bluno through BLE.
+    """
+    def __init__(self):
+        DefaultDelegate.__init__(self)
+        # ... initialise here
+
+    def handleNotification(self, cHandle, data):
+        """
+        Sorts data transmitted by Arduino Bluno through BLE.
+        """
+        if (cHandle==37):
+            print(data)
+            
+def signal_handler(sig, frame):
+    print('  You pressed Ctrl+C! Bluno disconnected')
+    bluno.disconnect()
+    sys.exit(0)
+
+def connectToBLE():
+    # connection to the device
+    bluno = Peripheral("C8:DF:84:24:27:F6", "public")
+    bluno.setDelegate(SensorsDelegate())
+    
+    svc = bluno.getServiceByUUID("dfb0")
+    ch = svc.getCharacteristics("dfb1")[0]
+    return (bluno, ch)
+    
+
+if __name__=='__main__':
+    
+    signal.signal(signal.SIGINT, signal_handler)
+    print("Connecting to device...")
+    bluno, ch = connectToBLE()
+    print("\n Device connected")
+    try:
+        while True:
+            #ch.write(str.encode("ok"))
+            if bluno.waitForNotifications(5.0): # calls handleNotification()
+                 continue
+            print("Waiting...")
+    finally:
+        bluno.disconnect()
+```
+4. Use Ctrl+C to properly disconnect the Arduino when finished. The green "LINK" led should then be off. Otherwise, disconnect the Arduino from its power supply. It is not possible to connect again via BLE if the device is not disconnected.
+
 ## 4. Precautions
