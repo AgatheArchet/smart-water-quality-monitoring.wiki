@@ -6,7 +6,7 @@ The Arduino Bluno board must meet two objectives: obtaining and processing data 
 
 - [1. Prepare the Arduino Bluno](#1-prepare-the-arduino-bluno)
 - [2. Upload the code through Arduino IDE](#2-upload-the-code-through-arduino-ide)
-- [3. Calibrating the probes](#3-calibrating-the-probes)
+- [3. Calibrate the probes](#3-calibrate-the-probes)
 - [4. Precautions with the probes](#4-precautions-with-the-probes)
 
 
@@ -71,7 +71,7 @@ As a first step, the project focuses on two sensors: a pH and EC probes. An anal
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/measurements/Serial_monitor.png" width="535" height="305"></p> 
 
-## 3. Calibrating the probes
+## 3. Calibrate the probes
 
 According to the manufacturer, the probes can reasonably be calibrated every month. When the Arduino Bluno board is powered and the Serial Monitor opened, the measurements by default take into account previous calibrated values. These values are indicated in first lines printed to Serial Monitor. Calibration can be made at any time, one probe at a time, as long as the code is working on the Arduino board and Serial Monitor is opened. As a precaution, connect the Arduino first and then connect the probes to their associated circuit boards. When finished, disconnect the probes first and then disconnect the Arduino board.
 
