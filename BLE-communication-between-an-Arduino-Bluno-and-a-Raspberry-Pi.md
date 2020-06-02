@@ -178,7 +178,7 @@ The dfb0 service is dedicated to data transmission since it is only one who has 
 0. Connect your Arduino Bluno to a power supply. The red led (PWR) should be on, but not the green LINK or PAIR led (it means the device is already connected or is communicating through BLE). If it is the case, reconnect manually your Arduino.
 1. Copy-paste the following code in a file of your Raspberry Pi.
 2. In connectToBLE() method, indicate the correct MAC address of your Arduino in *Peripheral("MAC-ADDRESS", "public")*, the correct service in *bluno.getServiceByUUID("service-name")*, and the correct characteristic to use in *svc.getCharacteristics("characteristic-name")[0]*.
-3. Run the code. The green "PAIR" led should be on, and the console should print data sent by the Arduino Bluno.
+3. Run the code. The green "LINK" led should be on, and the console should print data sent by the Arduino Bluno.
 
 ```python
 import binascii
