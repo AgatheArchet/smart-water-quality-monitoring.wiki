@@ -7,4 +7,4 @@ Welcome to the smart-water-quality-monitoring wiki!
 * [BLE communication between an Arduino Bluno and a Raspberry Pi Wiki](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/BLE-communication-between-an-Arduino-Bluno-and-a-Raspberry-Pi)
 
 ### Part 3 : ROS achitecture on Raspberry Pi
-*[A middleware architecture on Raspberry Pi](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/A-middleware-achitecture-on-Raspberry-Pi)
+* [A middleware architecture on Raspberry Pi](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/A-middleware-achitecture-on-Raspberry-Pi)
