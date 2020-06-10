@@ -1,0 +1,83 @@
+# Wiki: A middleware architecture on Raspberry Pi
+
+Finally, once collected by the Raspberry Pi, the data must be correctly sorted and filtered before being sent to the user. A middleware architecture will be used (ROS melodic).
+
+#### Table of contents
+
+- [1. Topics and nodes presentation](#1-topics-and-nodes-presentation)
+- [2. Launch ROS on the Raspberry Pi](#2-launch-ros-on-the-raspberry-pi)
+- [3. Tools proposed](#3-tools-proposed)
+- [
+
+
+### Material needed
+
+* 1 Computer with Linux OS
+* An Arduino IDE on your computer
+* 1 Arduino Bluno (DFRobot Bluno = Uno + BLE integrated module) ready to communicate through Bluetooth
+* 1 USB-micro USB cable which ALLOWS data transmission
+* 1 Raspberry Pi 3B+, working on a Linux Kernel, with python 2.7, bluepy library installed and Bluetooth enabled  
+* 1 Micro-SD card for the Raspberry Pi
+* 1 Power supply for the Raspberry Pi (cable, battery, etc.)
+
+> This wiki assumes you have already read the **BLE communication between an Arduino Bluno and a Raspberry Pi** wiki section.
+
+
+## 1. Topics and nodes presentation
+
+The ROS architecture is deployed in the *bluetooth_sensors* package, and needs to take into account Bluetooth data reception, Kalman filtering applied to the raw data, and data transmission to the user. Python 2.7 was chosen for better stability.
+
+
+### Nodes 
+
+Three nodes are used to separate each step:
+
+| Node                | File                     | Mission                                                                    |
+|---------------------|--------------------------|----------------------------------------------------------------------------|
+| ble_interface_node  | *ble_interface_node.py*  | connects to the device via BLE, collects notifications, and sorts the data |
+| kalman_node         | *kalman_node.py*         | filters the raw data, and allows graphical debugging                       |
+| user_interface_node | *user_interface_node.py* | receives the filtered data and displays it to the user                     |
+
+### Topics and messages
+    
+<br />Two topics insure the flow of information, for each a custom message of type SensorsData is carried:
+
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/rosgraph.png" width="800" height="45"></p> 
+
+Structure of SensorsData.msg :  
+
+```python
+ float64 ph
+ float64 conductivity
+ float64 temperature
+ float64 dissolved_oxygen
+ float64 redox_potential
+ string  date
+ bool    is_connected
+```
+## 2. Launch ROS on the Raspberry Pi
+
+Make sure to have already ROS for python enabled on the Raspberry Pi. To install all dependencies (like ropsy), this website may help: [Install ROS on Raspberry Pi 3](https://roboticsbackend.com/install-ros-on-raspberry-pi-3/).
+
+### Create your own workspace
+
+Download to clone the git project, and set up your workspace in the catkin_ws directory.
+
+```shell
+$ cd RaspberryBleRos/catkin_ws
+$ echo "source ./devel/setup.bash" >> ~/.bashrc
+$ source ~/.bashrc
+$ catkin_make                // build the files in the workspace
+$ roscore                    // to verify the correct installation
+```
+### Launch ROS
+
+0. Power on the Arduino Bluno, which is ready to communicate via BLE. The *WaterMonitor.ino* file from *WaterMonitor* folder, with *Bluetooth sending debugging* main code must be uploaded.
+1. Open the Arduino BLE Serial Monitor to start data transmission.
+2. In the catkin_ws :  
+```shell
+$ roslaunch bluetooth_sensors launcher.launch
+```
+3. Final filtered data should appear on the screen.
+4. Press Ctrl+C to properly disconnect all devices and kill all nodes.
