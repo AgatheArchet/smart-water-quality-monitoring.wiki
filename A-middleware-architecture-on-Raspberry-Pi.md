@@ -7,7 +7,7 @@ Finally, once collected by the Raspberry Pi, the data must be correctly sorted a
 - [1. Topics and nodes presentation](#1-topics-and-nodes-presentation)
 - [2. Launch ROS on the Raspberry Pi](#2-launch-ros-on-the-raspberry-pi)
 - [3. Tools proposed](#3-tools-proposed)
-- [4. Common problems]
+- [4. Common problems](#4-common_problems)
 
 
 ### Material needed
@@ -43,7 +43,7 @@ Three nodes are used to separate each step:
 <br />Two topics insure the flow of information, for each a custom message of type SensorsData is carried:
 
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/rosgraph.png" width="800" height="45"></p> 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/rosgraph.png" width="800" height="35"></p> 
 
 Structure of SensorsData.msg :  
 
@@ -100,3 +100,14 @@ Some additional programs are available inside the *bluetooth_sensors* package, i
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/kalman_gx02_ga05_gb02_ec_cal.png" width="320" height="240">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/kalman_gx02_ga05_gb02_ph_cal.png" width="320" height="240"></p>
+
+## 4. Common problems
+
+* "This file is not a launch file or a ROS directory". Try to refresh the ROS source in the catkin_ws directory with:
+```shell
+$ echo "source ./devel/setup.bash" >> ~/.bashrc
+$ source ~/.bashrc
+```
+* "Device not connected": ROS stops immediately after the roslaunch command. This is a problem due to the Bluetooth connection between the Arduino Bluno and the Raspberry Pi. See [Common problems](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/BLE-communication-between-an-Arduino-Bluno-and-a-Raspberry-Pi#4-precautions) in the associated wiki. Otherwise, make sure all parameters are correctly set following the tutorial described in the [Bluetooth connection wiki page](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/BLE-communication-between-an-Arduino-Bluno-and-a-Raspberry-Pi). 
+* "SyntaxError: invalid syntax" with scripts from *tools* folder: Use python3 instead of python2.
+* "[kalman_filter_node-3] process has died": check if the path chosen for *kalman_graph.txt* in *kalman_node.py* script exits.
