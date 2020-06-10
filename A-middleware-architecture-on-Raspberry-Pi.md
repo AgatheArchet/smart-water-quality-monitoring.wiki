@@ -73,22 +73,30 @@ $ roscore                    // to verify the correct installation
 ```
 ### Launch ROS
 
-0. Power on the Arduino Bluno, which is ready to communicate via BLE. The *WaterMonitor.ino* file from *WaterMonitor* folder, with *Bluetooth sending debugging* main code must be uploaded.
+0. Power on the Arduino Bluno, which is ready to communicate via BLE. The *WaterMonitor.ino* file from *WaterMonitor* folder, with *Bluetooth sending debugging* code copy-paste in the main loop(), must be uploaded.
 1. Open the Arduino BLE Serial Monitor to start data transmission.
-2. In the catkin_ws :  
+2. Complete the *ble_interface_node.py*, in the src folder from the *bluetooth_sensor* package, with the correct parameters to allows BLE connection (In connectToBLE() method, indicate the correct MAC address of your Arduino in Peripheral("MAC-ADDRESS", "public"), the correct service in bluno.getServiceByUUID("service-name"), and the correct characteristic to use in svc.getCharacteristics("characteristic-name")[0])
+3. In the catkin_ws directory :  
 ```shell
+$ catkin_make
 $ roslaunch bluetooth_sensors launcher.launch
 ```
-3. Final filtered data should appear on the screen as:
+4. Final filtered data should appear on the screen as:
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/Roslaunch.png" width="800" height="400"></p> 
 
-4. Press Ctrl+C to properly disconnect all devices and kill all nodes.
+5. Press Ctrl+C to properly disconnect all devices and kill all nodes.
 
 ## 3. Tools proposed
 
 Some additional programs are available inside the *bluetooth_sensors* package, in the *tools* folder.
 
-* *ble_interface.py*: to check the good connection between Bluetooth devices apart from ROS structure.
-* *kalman.py*: to validate parameters (covariance matrixes Gx, Ga, Gb) chosen for Kalman filter with simulated values. 
-* *plot_kalman_graph.py*: to produce graphical results of Kalman filtering (plots raw and filtered data) from the *kalman_graph.txt* generated from a roslaunch. You may have to uncomment and modify the file-related functions in kalman_node.py script (opening in main loop, writing in callback() method, and closing in signalHandler() method.
+* *ble_interface.py*: to check the good connection between Bluetooth devices apart from the ROS structure. A tutorial is available in *BLE communication between an Arduino Bluno and a Raspberry Pi Wiki*.
+* *kalman.py*: to validate parameters (covariance matrixes Gx, Ga, Gb) chosen for Kalman filter with simulated values, apart from the ROS structure. A graph with simulated, measured, and estimated values is produced.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/kalman_theo.png" width="320" height="240"></p> 
+
+* *plot_kalman_graph.py*: to produce graphical results of Kalman filtering (plots raw and filtered data) from the *kalman_graph.txt* generated from a roslaunch. You may have to uncomment and modify the file-related functions in kalman_node.py script (opening in the main loop, writing in the callback() method, and closing in the signalHandler() method.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/kalman_gx02_ga05_gb02_ec_cal.png" width="320" height="240">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/kalman_gx02_ga05_gb02_ph_cal.png" width="320" height="240"></p>
