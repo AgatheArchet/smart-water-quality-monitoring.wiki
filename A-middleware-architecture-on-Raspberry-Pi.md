@@ -7,7 +7,7 @@ Finally, once collected by the Raspberry Pi, the data must be correctly sorted a
 - [1. Topics and nodes presentation](#1-topics-and-nodes-presentation)
 - [2. Launch ROS on the Raspberry Pi](#2-launch-ros-on-the-raspberry-pi)
 - [3. Tools proposed](#3-tools-proposed)
-- [
+- [4. Common problems]
 
 
 ### Material needed
@@ -79,5 +79,16 @@ $ roscore                    // to verify the correct installation
 ```shell
 $ roslaunch bluetooth_sensors launcher.launch
 ```
-3. Final filtered data should appear on the screen.
+3. Final filtered data should appear on the screen as:
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/ROS/Roslaunch.png" width="800" height="400"></p> 
+
 4. Press Ctrl+C to properly disconnect all devices and kill all nodes.
+
+## 3. Tools proposed
+
+Some additional programs are available inside the *bluetooth_sensors* package, in the *tools* folder.
+
+* *ble_interface.py*: to check the good connection between Bluetooth devices apart from ROS structure.
+* *kalman.py*: to validate parameters (covariance matrixes Gx, Ga, Gb) chosen for Kalman filter with simulated values. 
+* *plot_kalman_graph.py*: to produce graphical results of Kalman filtering (plots raw and filtered data) from the *kalman_graph.txt* generated from a roslaunch. You may have to uncomment and modify the file-related functions in kalman_node.py script (opening in main loop, writing in callback() method, and closing in signalHandler() method.
