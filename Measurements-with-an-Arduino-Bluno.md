@@ -8,6 +8,7 @@ The Arduino Bluno board must meet two objectives: obtaining and processing data 
 - [2. Upload the code through Arduino IDE](#2-upload-the-code-through-arduino-ide)
 - [3. Calibrate the probes](#3-calibrate-the-probes)
 - [4. Precautions with the probes](#4-precautions-with-the-probes)
+- [5. Common debugging](#5-common-debugging)
 
 
 ## 1. Prepare the Arduino Bluno
@@ -101,3 +102,19 @@ According to the manufacturer, the probes can reasonably be calibrated every mon
 * The pH probe terminal should always be immersed in the liquid initially contained in its protective cap.  
 * If the pH probe is immersed in a buffer solution, this solution may become contaminated and unusable thereafter, as the pH probe is sensitive to impurities.   
 * Use distilled water to rinse the probes, before and after any test in any solution.
+
+## 5. Common debugging
+
+If uploading code through USB cable seems impossible and the shell prints "*Error: avrdude: stk500_getsync()*", it may be caused by a wrong AT configuration. There is a need to reinstall the firmware from Windows to get back the default settings :
+
+1. Download the DFRobot blunoFWDownloader on Windows at :   
+https://www.dfrobot.com/image/data/DFR0267/Bluno%20Firmware%20Downloader/BlunoFWDownloaderV1.0%20windows.zip
+2. Download the last firmware version at https://github.com/DFRobot/BLE_firmware_V1.9, and decompress the file to obtain the SBL_BlunoV*.bin file.
+3. While pressing *BOOT* button down on Bluno, connect the USB cable. *LINK* and *PAIR* LEDs are alternately flashing at this step.
+4. Open the blunoFWDownloader application, select the port, select the firmware file previously download, at 115200 baudrate. 
+5. Launch the reinstallation
+6. Open the Arduino application, then the Serial Monitor.
+7. Enter "+++" on the command bar, with options: "No line ending" and "115200  baud". Click on "send" to enter the AT mode.
+8. Now set the options on "Both NL & CR". Enter "AT+SETTING=DEFAULT" in the command bar, click on "send".
+9. Do it again until an "OK" appears.
+10. Enter "AT+EXIT" in the command bar, click on "send". 
