@@ -108,6 +108,7 @@ Some additional programs are available inside the *bluetooth_sensors* package, i
 $ echo "source ./devel/setup.bash" >> ~/.bashrc
 $ source ~/.bashrc
 ```
+* "The custom message SensorsData cannot be found". Try to proceed as the previous point. 
 * "Device not connected": ROS stops immediately after the roslaunch command. This is a problem due to the Bluetooth connection between the Arduino Bluno and the Raspberry Pi. See [Common problems](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/BLE-communication-between-an-Arduino-Bluno-and-a-Raspberry-Pi#4-precautions) in the associated wiki. Otherwise, make sure all parameters are correctly set following the tutorial described in the [Bluetooth connection wiki page](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/BLE-communication-between-an-Arduino-Bluno-and-a-Raspberry-Pi). 
 * "SyntaxError: invalid syntax" with scripts from *tools* folder: Use python3 instead of python2.
 * "[kalman_filter_node-3] process has died": check if the path chosen for *kalman_graph.txt* in *kalman_node.py* script exits.
