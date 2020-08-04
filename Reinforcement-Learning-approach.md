@@ -59,3 +59,5 @@ where:
 The better these hyperparameters (<img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, e, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" />, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" />) are calibrated, the more efficient the algorithm. 
 
 ## 2. Reinforcement learning applied to an autonomous sailboat
+
+This section is inspired by the strategy proposed by A. Junior, D. Henrique dos Santos, A. Fernandes de Negreiros, J. Boas de Souza Silva and L. Gonçalves in  [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf)
