@@ -21,7 +21,7 @@ This section refers to the model proposed by J. Melin in chapter 2 of [_Modeling
 
 ### Variables of the boat
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/boat_variables.png" width="500" height="225"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/boat_variables.png" width="700" height="200"></p>
 
 * The state vector of the boat is defined as :  
 
