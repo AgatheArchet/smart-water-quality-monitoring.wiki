@@ -21,7 +21,7 @@ This section refers to the model proposed by J. Melin in chapter 2 of [_Modeling
 
 ### Variables of the boat
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/boat_variables.png" width="700" height="200"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/boat_variables.png" width="500" height="140"></p>
 
 * The state vector of the boat is defined as :  
 
@@ -48,10 +48,10 @@ with sailboat's position (<img src="https://latex.codecogs.com/gif.latex?\small&
 
 ### Variables of the wind
 
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/winds.png" width="335" height="150"></p>
+
 * True wind : <img src="https://latex.codecogs.com/gif.latex?\small&space;W_{tw}" title="\small W_{tw}" />, the coordinates in the global frame of the wind of speed <img src="https://latex.codecogs.com/gif.latex?\small&space;a" title="\small a" /> and direction <img src="https://latex.codecogs.com/gif.latex?\small&space;\psi" title="\small \psi" />. 
 * Apparent wind : <img src="https://latex.codecogs.com/gif.latex?\small&space;W_{aw}" title="\small W_{c,aw}" />,  the (cartesian or polar) coordinates of the wind perceived by the boat in its frame (relative to its own direction).
-
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/winds.png" width="325" height="225"></p>
 
 <p align="center"><img src="https://latex.codecogs.com/gif.latex?\small&space;W_{p,tw}&space;=&space;[a_{tw},&space;\psi_{tw}]^{T}&space;\,&space;\,&space;\,&space;\,&space;\,&space;W_{c,aw}&space;=&space;\begin{bmatrix}&space;a_{tw}.cos(\psi_{tw}&space;-\theta)-v&space;\\&space;a_{tw}.sin(\psi_{tw}&space;-\theta)&space;\end{bmatrix}&space;\,&space;\,&space;\,&space;\,&space;\,&space;\&space;W_{p,aw}&space;=&space;\begin{bmatrix}&space;a_{aw}\\&space;\psi_{aw}&space;\end{bmatrix}" title="\small W_{p,tw} = [a_{tw}, \psi_{tw}]^{T} \, \, \, \, \, W_{c,aw} = \begin{bmatrix} a_{tw}.cos(\psi_{tw} -\theta)-v \\ a_{tw}.sin(\psi_{tw} -\theta) \end{bmatrix} \, \, \, \, \, \ W_{p,aw} = \begin{bmatrix} a_{aw}\\ \psi_{aw} \end{bmatrix}" />
 <img src="https://latex.codecogs.com/gif.latex?\small&space;=&space;\begin{bmatrix}&space;\left&space;|W_{c,aw}\right&space;|\\&space;atan2(W_{c,aw})&space;\end{bmatrix}" title="\small = \begin{bmatrix} \left |W_{c,aw}\right |\\ atan2(W_{c,aw}) \end{bmatrix}" /></p>
