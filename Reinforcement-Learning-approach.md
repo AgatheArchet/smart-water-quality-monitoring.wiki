@@ -43,7 +43,7 @@ For a finite Markov decision process (here, some possible positions), Q-learning
 When Q-learning is performed, we create what’s called a Q-table or matrix that follows the shape of [state, action] and we initialize our values to zero. Then the Q-values are updated and stored after an episode. This Q-table becomes a reference table for our agent to select the best action based on the Q-value.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_update.png" width="400" height="225">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_table_ex.png" width="458" height="175"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_table_ex.png" width="392" height="150"></p>
 The process is implicitly configured with:
 
 * <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, the random explorer (either to avoid loops and encourage _exploration_, or to encourage exploitation of correct behaviours)
