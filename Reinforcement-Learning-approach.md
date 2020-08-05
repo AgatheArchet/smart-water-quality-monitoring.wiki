@@ -18,15 +18,15 @@ All paths calculated with previous algorithms offer solutions, but not necessari
 
 ### The choice of Reinforcement Learning
 
-Main Machine Learning algorithms can be divided into three main groups, depending on the task asked:
+Main Machine Learning algorithms can be divided into three major groups, depending on the task asked:
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/types.jpg" width="400" height="215"></p>
 
-* Supervised Learning: task driven, for classification into groups and prediction of future values.
-* Unsupervised Learning: data driven, for undirect identification of clusters or patterns.
-* Reinforcement Learning: learn from mistakes and reward, to understand how to act in a given environment.
+* Supervised Learning (task driven): for classification into groups and prediction of future values.
+* Unsupervised Learning (data driven): for undirect identification of clusters or patterns.
+* Reinforcement Learning (learn from mistakes and reward): to understand how to act in a given environment.
 
-In path planning problems, evaluating a route with a score makes more sense (length/obstacle collisions), the optimal path is not always known, and finding general rules for performing a good path, with directions alone, in an unknown environment seems complicated to implement. These reasons naturally lead to Reinforcement Learning.
+In path planning problems, evaluating a route with a score makes sense (length or obstacle collisions), the optimal path is not always known, and finding general rules for performing a good path, with directions alone at disposal, in an unknown environment seems complicated to be implemented. These reasons naturally lead to Reinforcement Learning.
 
 For convenience, algorithms based on Q-Learning and Deep Q-Learning will be used.
 
@@ -100,12 +100,18 @@ To implement the previous method and test configurations:
      * Set the boolean *plotEachStep* to *true* to inspect the general behavior of the boat (eg. if it explores enough or too much during  first steps).   
          **Warning**: the algorithm will take _much_ more time to reach the end
      * Set the boolean *plotEachStep* to *false* to obtain graphical results only once the training is done.
-     * Choose the maximum *qmax* and minimum *qmin* values to be shown on the Q-Table (to better distinguish the emerging trends). Find below an example of two Q-Tables set up with different limit values. The second one offers many more shades of difference, so is better for further analysis.
+     * Choose the maximum *qmax* and minimum *qmin* values to be shown on the Q-Table (to better distinguish the emerging trends). As well, select values for *rmax* and *rmin* for the reward graph. Find below an example of two Q-Tables set up with different limit values. The second one offers many more shades of values, so is better for further analysis.
 
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="354" height="215">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_bad.png" width="354" height="215"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_bad.png" width="354" height="215">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="354" height="215"></p>
 
 3. Interpret with the graphical tools
-   * 
+   * Find below the Q-Table, the map and the reward graph at step 0.
+   * The map has a color code for each element: blue for the sea, gray for obstacles and borders, green for starting and ending point, and orange for the path found by the boat (available when each step is plotted). Each cell is labeled with its associated state.
+   * The Q-Table has all its values initialized to 0 at first. The abscissas represent the possible actions for the sailboat, the ordinates all the states corresponding to the different cells of the map. You can identify forbidden actions (due to wind), since their column will not evolve (see above: North and North-East moves cannot be performed). Grey cells of the Q-Table generally refers to the obstacles.
+   * The reward graph permits to estimate how many episodes have been performed (abscissa).
+ 
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="494" height="300"></p>
 
