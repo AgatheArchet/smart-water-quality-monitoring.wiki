@@ -88,16 +88,24 @@ The current objective with these definitions is to make two-points paths. Other 
 
 ### Python Script
 
-To implement the and test configurations:
+To implement the previous method and test configurations:
 
 0. Open the *QLearning.py* and *QLearning_plot.py* python scripts in the *PathPlanning* folder of the GitHub project.
-1. Go to customizable area to adjust parameters at your will:
+1. Go to the customizable area section to adjust parameters at your will:
    * Configure the wind parameters 
    * Choose the starting and ending point (be sure they are not obstacles or borders)
    * Input the discretized map (0 for normal cells, -1 for obstacles and borders)
    * Specify the hyperparameters for the algorithm (<img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, e, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" />, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" />) 
-   * Enable graphical tools for help (algotihm will be really slower though !).
-     * Choose the maximum and minimum values to be shown on the Q-Table (to better distinguish the emerging trends).
+2. Enable graphical tools for analysis.
+     * Set the boolean *plotEachStep* to *true* to inspect the general behavior of the boat (eg. if it explores enough or too much during  first steps).   
+         **Warning**: the algorithm will take _much_ more time to reach the end
+     * Set the boolean *plotEachStep* to *false* to obtain graphical results only once the training is done.
+     * Choose the maximum *qmax* and minimum *qmin* values to be shown on the Q-Table (to better distinguish the emerging trends). Find below an example of two Q-Tables set up with different limit values. The second one offers many more shades of difference, so is better for further analysis.
 
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="354" height="215">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_bad.png" width="354" height="215"></p>
 
+3. Interpret with the graphical tools
+   * 
 
