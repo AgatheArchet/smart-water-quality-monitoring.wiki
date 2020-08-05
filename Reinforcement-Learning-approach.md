@@ -73,3 +73,8 @@ This section is inspired by the strategy proposed by A. Junior, D. Henrique dos 
 * The authors have chosen to represent the zone of measurement as a discretized environment, instead of a graph. This directly allows a simple strategy for avoiding the obstacles and borders (by discretizing them too). Each cell of the new environment is numbered to be associated with a unique state.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/environment_discretized.png" width="470" height="150"></p>
+
+* Representing the map as a grid restrain the number of possible actions to 8 directions. Moreover, some of these actions will be depreciated to acknowledge the no-go zone due to the wind.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/actions.png" width="248" height="160">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/wind_actions.png" width="500" height="164"></p>
