@@ -74,7 +74,12 @@ This section is inspired by the strategy proposed by A. Junior, D. Henrique dos 
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/environment_discretized.png" width="470" height="150"></p>
 
-* Representing the map as a grid restrain the number of possible actions to 8 directions. Moreover, some of these actions will be depreciated to acknowledge the no-go zone due to the wind.
+* Representing the map as a grid restrains the number of possible actions to 8 directions. Some of these actions must be removed to acknowledge the no-go zone due to the wind.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/actions.png" width="248" height="160">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/wind_actions.png" width="500" height="164"></p>
+
+* Finally, the authors have imagined a reward matrix based on the inverse distance between cells of the environment. All distances are calculated for each state from the starting point, then inverted and added with the maximum found distance to obtain a score. In this way, the starting point has the high reward of the grid.
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/distance_and_reward.png" width="397" height="215"></p>
