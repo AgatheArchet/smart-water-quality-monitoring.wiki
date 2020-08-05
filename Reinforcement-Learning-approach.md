@@ -68,7 +68,6 @@ This section is inspired by the strategy proposed by A. Junior, D. Henrique dos 
 * The Q-Learning agent corresponds exactly to the same sailboat model as depicted in the [**Modelling for the Travelling Salesman Problem wiki**](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Modelling--for-the-Travelling-Salesman-Problem), used for static algorithms. However, here, only general dynamics will be considered: three degrees of freedom in a 2D plane, waves, currents, and gravitational forces neglected, and the presence of a no-go zone.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent.png" width="452" height="200">
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent_actions.png" width="388" height="230"></p>
 
 * The authors have chosen to represent the zone of measurement as a discretized environment, instead of a graph. This directly allows a simple strategy for avoiding the obstacles and borders (by discretizing them too). Each cell of the new environment is numbered to be associated with a unique state.
