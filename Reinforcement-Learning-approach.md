@@ -67,8 +67,8 @@ This section is inspired by the strategy proposed by A. Junior, D. Henrique dos 
 
 * The Q-Learning agent corresponds exactly to the same sailboat model as depicted in the [**Modelling for the Travelling Salesman Problem wiki**](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Modelling--for-the-Travelling-Salesman-Problem), used for static algorithms. However, here, only general dynamics will be considered: three degrees of freedom in a 2D plane, waves, currents, and gravitational forces neglected, and the presence of a no-go zone.
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent.png" width="452" height="200">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent_actions.png" width="388" height="230"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent.png" width="339" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent_actions.png" width="303" height="180"></p>
 
 * The authors have chosen to represent the zone of measurement as a discretized environment, instead of a graph. This directly allows a simple strategy for avoiding the obstacles and borders (by discretizing them too). Each cell of the new environment is numbered to be associated with a unique state.
 
@@ -76,10 +76,28 @@ This section is inspired by the strategy proposed by A. Junior, D. Henrique dos 
 
 * Representing the map as a grid restrains the number of possible actions to 8 directions. Some of these actions must be removed to acknowledge the no-go zone due to the wind.
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/actions.png" width="248" height="160">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/wind_actions.png" width="500" height="164"></p>
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/actions.png" width="186" height="120">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/wind_actions.png" width="365" height="120"></p>
 
-* Finally, the authors have imagined a reward matrix based on the inverse distance between cells of the environment. All distances are calculated for each state from the starting point, then inverted and added with the maximum found distance to obtain a score. In this way, the starting point has the high reward of the grid.
+* Finally, the authors have imagined a reward matrix based on the inverse distance between cells of the environment. All distances are calculated for each state from the starting point (a), then inverted and added with the maximum found distance to obtain a score (b). In this way, the starting point has the high reward of the grid. Cells with obstacles have a score of -1000.
 
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/distance_and_reward.png" width="397" height="215"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/distance_and_reward.png" width="369" height="200"></p>
+
+The current objective with these definitions is to make two-points paths. Other strategies should be envisaged for more points as in the Traveling Salesman Problem.
+
+### Python Script
+
+To implement the and test configurations:
+
+0. Open the *QLearning.py* and *QLearning_plot.py* python scripts in the *PathPlanning* folder of the GitHub project.
+1. Go to customizable area to adjust parameters at your will:
+   * Configure the wind parameters 
+   * Choose the starting and ending point (be sure they are not obstacles or borders)
+   * Input the discretized map (0 for normal cells, -1 for obstacles and borders)
+   * Specify the hyperparameters for the algorithm (<img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, e, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" />, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" />) 
+   * Enable graphical tools for help (algotihm will be really slower though !).
+     * Choose the maximum and minimum values to be shown on the Q-Table (to better distinguish the emerging trends).
+
+
+
