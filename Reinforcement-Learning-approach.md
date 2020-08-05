@@ -26,7 +26,7 @@ Main Machine Learning algorithms can be divided into three main groups, dependin
 * Unsupervised Learning: data driven, for undirect identification of clusters or patterns.
 * Reinforcement Learning: learn from mistakes and reward, to understand how to act in a given environment.
 
-In path planning problems, evaluating a route with a score makes more sense (their length/obstacle collisions), the optimal path is not always known, and finding general rules for performing a good path, with directions alone, in an unknown environment seems complicated to implement. These reasons naturally lead to Reinforcement Learning.
+In path planning problems, evaluating a route with a score makes more sense (length/obstacle collisions), the optimal path is not always known, and finding general rules for performing a good path, with directions alone, in an unknown environment seems complicated to implement. These reasons naturally lead to Reinforcement Learning.
 
 For convenience, algorithms based on Q-Learning and Deep Q-Learning will be used.
 
@@ -34,18 +34,20 @@ For convenience, algorithms based on Q-Learning and Deep Q-Learning will be used
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_step.png" width="362" height="139"></p>
 
-Reinforcement learning involves an agent <img src="https://latex.codecogs.com/gif.latex?s" title="s" />, a set of states <img src="https://latex.codecogs.com/gif.latex?S" title="S" />, and a set <img src="https://latex.codecogs.com/gif.latex?A" title="A" /> of actions per state. By performing an action <img src="https://latex.codecogs.com/gif.latex?a&space;\in&space;A" title="a \in A" />, the agent transitions from state to state. Executing an action in a specific state provides the agent with a reward (a numerical score)._Q_ refers to the function that returns the reward used to provide the reinforcement and can be said to stand for the _quality_ of an action taken in a given state. 
+Reinforcement learning involves an agent <img src="https://latex.codecogs.com/gif.latex?s" title="s" />, a set of states <img src="https://latex.codecogs.com/gif.latex?S" title="S" />, and a set <img src="https://latex.codecogs.com/gif.latex?A" title="A" /> of actions per state. By performing an action <img src="https://latex.codecogs.com/gif.latex?a&space;\in&space;A" title="a \in A" />, the agent transitions from state to state. Executing an action in a specific state provides the agent with a reward (a numerical score). _Q_ refers to the function that returns the reward used to provide the reinforcement and can be said to stand for the _quality_ of an action taken in a given state. 
 
 For a finite Markov decision process (here, some possible positions), Q-learning finds an optimal policy in the sense of maximizing the expected value of the total reward over all successive steps, starting from the current state.
 
 ### Q-Learning algorithm
 
-For classic Q-Learning, the Q-function evolution is represented with a Q-Table. Then, the main steps are :
+When Q-learning is performed, we create what’s called a Q-table or matrix that follows the shape of [state, action] and we initialize our values to zero. Then the Q-values are updated and stored after an episode. This Q-table becomes a reference table for our agent to select the best action based on the Q-value.
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_update.png" width="400" height="225"></p>
-parameted with:
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_update.png" width="400" height="225">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_table_ex.png" width="458" height="175"></p>
+The process is implicitly configured with:
 
-* <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, the random explorer (to avoid loops and encourage exploration)
+* <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, the random explorer (either to avoid loops and encourage _exploration_, or to encourage exploitation of correct behaviours)
 * e the horizon (number of total trainings)
 
 At each step, the Q-Table is updated according to this Bellman's equation:
@@ -53,11 +55,23 @@ At each step, the Q-Table is updated according to this Bellman's equation:
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/bellman.png" width="537" height="94"></p>
 
 where:
-* <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> is the learning rate (how is new score important compared to previous ones ?)
-* <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> is the discount factor (is the problem looking for instant or long-term rewarding ?)
+* <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> is the learning rate (how much important is the new rewards compared to the previous ones)
+* <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> is the discount factor (to balance immediate and future reward)
 
 The better these hyperparameters (<img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, e, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" />, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" />) are calibrated, the more efficient the algorithm. 
 
 ## 2. Reinforcement learning applied to an autonomous sailboat
 
 This section is inspired by the strategy proposed by A. Junior, D. Henrique dos Santos, A. Fernandes de Negreiros, J. Boas de Souza Silva and L. Gonçalves in  [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf)
+
+### Definition of main actors
+
+* The Q-Learning agent corresponds exactly to the same sailboat model as depicted in the [**Modelling for the Travelling Salesman Problem wiki**](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Modelling--for-the-Travelling-Salesman-Problem), used for static algorithms. However, here, only general dynamics will be considered: three degrees of freedom in a 2D plane, waves, currents, and gravitational forces neglected, and the presence of a no-go zone.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent.png" width="452" height="200">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/agent_actions.png" width="388" height="230"></p>
+
+* The authors have chosen to represent the zone of measurement as a discretized environment, instead of a graph. This directly allows a simple strategy for avoiding the obstacles and borders (by discretizing them too). Each cell of the new environment is numbered to be associated with a unique state.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/environment_discretized.png" width="470" height="150"></p>
