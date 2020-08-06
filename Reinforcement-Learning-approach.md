@@ -146,7 +146,7 @@ From observation, the discount factor has an impact on values stored in the Q-Ta
 
 ### Test of the reward system for two points
 
-Instead of simply being a combination of neutral, positive and negative rewards, the reward matrix used in [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf) relies on a various set of reward values, determined by a climb-gradient-like method. Is this method more relevant than classical ones? Is this method convenient for problem with more than two cities?
+Instead of simply being a combination of neutral, positive and negative rewards, the reward matrix used in [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf) relies on a various set of reward values, determined by a climb-gradient-like method. Is this method more relevant than classic ones? Is this method convenient for problems with more than two cities?
 
 * Different reward matrices
 
@@ -154,4 +154,6 @@ Instead of simply being a combination of neutral, positive and negative rewards,
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic.png" width="354" height="215"></p>
  
+The reward matrix presented in the publication (left) seems to encourage an instant reward strategy (discount factor close to 0), whereas the classical one (right) is designed to find shortest path by penalizing all normal cells, and to encourage long-term strategies thanks to its unique positive cell (discount actor close to 1).
 
+*  Different initialization
