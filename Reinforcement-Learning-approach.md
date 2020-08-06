@@ -5,7 +5,8 @@ All paths calculated with previous algorithms offer solutions, but not necessari
 #### Table of contents
 
 [1. Q-Learning principles](#1-q-learning-principles)  
-[2. Reinforcement learning applied to an autonomous sailboat](#2-reinforcement-learning-applied-to-an-autonomous-sailboat)    
+[2. Reinforcement learning applied to an autonomous sailboat](#2-reinforcement-learning-applied-to-an-autonomous-sailboat)  
+[3. Improvement of the algorithm](3-improvement-of-the-algorithm)  
 
 #### Material needed
 
@@ -40,7 +41,7 @@ For a finite Markov decision process (here, some possible positions), Q-learning
 
 ### Q-Learning algorithm
 
-When Q-learning is performed, we create what’s called a Q-table or matrix that follows the shape of [state, action] and we initialize our values to zero. Then the Q-values are updated and stored after an episode. This Q-table becomes a reference table for our agent to select the best action based on the Q-value.
+When Q-learning is performed, we create what’s called a Q-table or matrix that follows the shape of [state, action] and we initialize our values arbitrarily. Then the Q-values are updated and stored after an episode. This Q-table becomes a reference table for our agent to select the best action based on the Q-value.
 
 <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_update.png" width="400" height="225">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_table_ex.png" width="392" height="150"></p>
@@ -100,7 +101,7 @@ To implement the previous method and test configurations:
      * Set the boolean *plotEachStep* to *true* to inspect the general behavior of the boat (eg. if it explores enough or too much during  first steps).   
          **Warning**: the algorithm will take _much_ more time to reach the end
      * Set the boolean *plotEachStep* to *false* to obtain graphical results only once the training is done.
-     * Choose the maximum *qmax* and minimum *qmin* values to be shown on the Q-Table (to better distinguish the emerging trends). As well, select values for *rmax* and *rmin* for the reward graph. Find below an example of two Q-Tables set up with different limit values. The second one offers many more shades of values, so is better for further analysis.
+     * Choose the maximum *qmax* and minimum *qmin* values to be shown on the Q-Table (to better distinguish the emerging trends). Find below an example of two Q-Tables set up with different limit values. The second one offers many more shades of values, so is better for further analysis.
 
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_bad.png" width="354" height="215">
@@ -109,9 +110,13 @@ To implement the previous method and test configurations:
 3. Interpret with the graphical tools
    * Find below the Q-Table, the map and the reward graph at step 0.
    * The map has a color code for each element: blue for the sea, gray for obstacles and borders, green for starting and ending point, and orange for the path found by the boat (available when each step is plotted). Each cell is labeled with its associated state.
-   * The Q-Table has all its values initialized to 0 at first. The abscissas represent the possible actions for the sailboat, the ordinates all the states corresponding to the different cells of the map. You can identify forbidden actions (due to wind), since their column will not evolve (see above: North and North-East moves cannot be performed). Grey cells of the Q-Table generally refers to the obstacles.
-   * The reward graph permits to estimate how many episodes have been performed (abscissa).
+   * The Q-Table has all its values initialized to 0 at first. The abscissas represent the possible actions for the sailboat, the ordinates all the states corresponding to the different cells of the map. You can identify forbidden actions (due to wind) since their column will not evolve (see above: North and North-East moves cannot be performed). Grey cells of the Q-Table generally refers to the obstacles.
+   * The accumulated reward graph permits to estimate how many episodes have been performed (abscissa), and to observe the convergence towards the solution.
  
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="494" height="300"></p>
+
+## 3. Improvement of the algorithm
+
+### Test of the reward system for two points
 
