@@ -121,13 +121,35 @@ To implement the previous method and test configurations:
 
 ### Influence of hyperparameters
 
-* Learning rate
+The aim of the tables below is to give a general idea of the behaviors noticed. All images in a much bigger size are stored in the folder *pictures/machine_learning* of the GitHub project.
 
-| \alpha| 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1 |
-|---|---|-----|-----|-----|-----|---|
-|   | <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.png" height="100">  |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.2.png"  height="100">    |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.4.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.6.png"  height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.8.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_1.png" height="100"> |
+* Learning rate (<img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> )
 
-* Discount factor
+  Here are some different learning rate values for fixed values of discount factor (0.7), random explorer (0.3) and the number of episodes (10000). For convenience, the range value of ordinates for the reward graph remains the same along tests:
+
+| 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1 |
+|---|-----|-----|-----|-----|---|
+| <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.png" height="100">  |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.2.png"  height="100">    |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.4.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.6.png"  height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.8.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_1.png" height="100"> |
+
+   From observation, the learning rate value has a direct impact on the behavior of the convergence. <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> must be strictly positive to observe changes. In this case, the higher the value, the quicker the convergence, the smaller the cumulative score at step 10000. Surprisingly, little changes between each Q-Table are observable (eg. some obstacle cells are not always exploited), but a general trend persits and the maximum values of the Q-Table stays the same. Consequently, knowing that cumulative score diminishes with higher values of alpha for the same maximum values, we may suppose that when <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> is close to one, the distribution of reward is more accentuate on the extremes. 
+
+
+* Discount factor ( <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> )
+
+Here are some different discount factor values for fixed values of learning rate (0.8), random explorer(0.3) and the number of episodes(10000):
+
+| 0 | 0.2 | 0.4 | 0.6 | 0.8 | 0.95 |
+|---|-----|-----|-----|-----|---|
+| <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_gamma_0.png" height="100">  |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_gamma_0.2.png"  height="100">    |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_gamma_0.4.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_gamma_0.6.png"  height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_gamma_0.8.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_gamma_0.95.png" height="100"> |
+
+From observation, the discount factor has an impact on values stored in the Q-Table, but not on the behavior of the convergence (except if it equals 1, which leads to a divergence). The higher the value of the discount factor, the higher the maximal values stored in the Q-Table, the higher the mean of values of Q-Table. In other words, if the discount factor is close to one, a positive reward influences a bigger group of cells in the Q-Table (long-term reward strategy). Otherwise, a positive reward influences only the cell corresponding to the previous state (instant reward strategy).  
 
 ### Test of the reward system for two points
+
+Instead of simply being a combination of neutral, positive and negative rewards, the reward matrix used in [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf) relies on a various set of reward values, determined by a climb-gradient-like method. Is this method more relevant than classical ones? Is this method convenient for problem with more than two cities?
+
+# Different reward matrices
+
+
+ 
 
