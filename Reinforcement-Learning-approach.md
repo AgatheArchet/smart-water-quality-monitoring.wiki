@@ -102,15 +102,16 @@ To implement the previous method and test configurations:
          **Warning**: the algorithm will take _much_ more time to reach the end
      * Set the boolean *plotEachStep* to *false* to obtain graphical results only once the training is done.
      * Choose the maximum *qmax* and minimum *qmin* values to be shown on the Q-Table (to better distinguish the emerging trends). Find below an example of two Q-Tables set up with different limit values. The second one offers many more shades of values, so is better for further analysis.
+3. Choose the reward system by uncommenting either distance-based reward system, or classic reward system.
 
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_bad.png" width="354" height="215">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_good.png" width="354" height="215"></p>
 
-3. Interpret with the graphical tools
+4. Interpret with the graphical tools
    * Find below: the graphical tool at step 0 (left) and when training is done (right).
    * The map has a color code for each element: blue for the sea, gray for obstacles and borders, green for starting and ending point, and orange for the path found by the boat (available when each step is plotted). Each cell is labeled with its associated state. If an optimal solution has been found, the final path will appear on the map.
-   * The Q-Table has all its values initialized to 0 at first. The abscissas represent the possible actions for the sailboat, the ordinates all the states corresponding to the different cells of the map. You can identify forbidden actions (due to wind) since their column will not evolve (see above: North and North-East moves cannot be performed). Grey cells of the Q-Table generally refers to the obstacles.
+   * The Q-Table has all its values initialized with certain values (see *Different initialization* section in Part 3). The abscissas represent the possible actions for the sailboat, the ordinates all the states corresponding to the different cells of the map. You can identify forbidden actions (due to wind) since their column will not evolve (see above: North and North-East moves cannot be performed). Grey cells of the Q-Table generally refers to the obstacles.
    * The accumulated reward graph permits to estimate how many episodes have been performed (abscissa), and to observe the convergence towards the solution.
  
 <p align="center">
@@ -159,18 +160,18 @@ The reward matrix presented in the publication (left) seems to encourage an inst
 *  Different initializations
 
 Initializing all Q-Table values to zeros allows obtaining a solution with the classic reward matrix, whatever the discount factor.
-However, in order to use the gradient matrix reward, the Q-Table must be set up differently: all the values in the row corresponding to the goal'state must be higher than a certain value (depending on the map, and distance from the starting point). This can be explained by the Bellman's equation that updates the Q-Table:
+However, in order to use the gradient matrix reward, the Q-Table must be set up differently: all the values in the row corresponding to the goal's state must be higher than a certain value (depending on the map, and distance from the starting point). This can be explained by the Bellman's equation that updates the Q-Table:
 
  <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/bellman.png" width="537" height="94"></p>
 
-For the gradient reward matrix, just before reaching the goal, the condition  <img src="https://latex.codecogs.com/gif.latex?r&plus;&space;\gamma&space;.max_{a}(Q(s_{t&plus;1},a))&space;>&space;Q(s_{t},a_{t})" title="r+ \gamma .max_{a}(Q(s_{t+1},a)) > Q(s_{t},a_{t})" />  must be verified. If all Q-Table values first equal 0, the condition becomes  <img src="https://latex.codecogs.com/gif.latex?r&space;>&space;Q(s_{t},a_{t})" title="r > Q(s_{t},a_{t})" />, which is not always exact over time as  <img src="https://latex.codecogs.com/gif.latex?max_{a}(Q(s_{t&plus;1},a))" title="max_{a}(Q(s_{t+1},a))" />  is never updated at last step. This may be inconvenient for future experiements.
+For the gradient reward matrix, just before reaching the goal, the condition  <img src="https://latex.codecogs.com/gif.latex?r&plus;&space;\gamma&space;.max_{a}(Q(s_{t&plus;1},a))&space;>&space;Q(s_{t},a_{t})" title="r+ \gamma .max_{a}(Q(s_{t+1},a)) > Q(s_{t},a_{t})" />  must be verified to access the targeted cell. If all Q-Table values first equal 0, the condition becomes  <img src="https://latex.codecogs.com/gif.latex?r&space;>&space;Q(s_{t},a_{t})" title="r > Q(s_{t},a_{t})" />, which is not always exact over time as  <img src="https://latex.codecogs.com/gif.latex?max_{a}(Q(s_{t&plus;1},a))" title="max_{a}(Q(s_{t+1},a))" />  is never updated at last step. This may be inconvenient for future experiements.
 
 * Convergences
 
-The two results uses the following hyperparameters: <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" /> = 0.3, episodes = 10000, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> = 0.8, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> = 0.7.
+The two results use the following hyperparameters: <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" /> = 0.3, episodes = 10000, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> = 0.8, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> = 0.7.
 
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_test.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_test.png" width="354" height="215"></p>
 
-The 
+Using the classic reward matrix (right) tends to make the algorithm converge more quickly. Both result in the same optimal solution for this map and configuration. However, with different hyperparameters, the gradient reward matrix (left) does not always propose a solution (because of infinite loops due to similar values in the Q-Table). By analyzing the final appearance of the Q-Tables, it seems that values created by the "gradient" rewarding are quite gradual and continuous, while those of the "classic" rewarding look more heterogeneous. This may reflect a certain certainty in the path found among other possibilities.
