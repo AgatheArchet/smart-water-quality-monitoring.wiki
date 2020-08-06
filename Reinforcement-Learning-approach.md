@@ -151,7 +151,7 @@ Instead of simply being a combination of neutral, positive and negative rewards,
 * Different reward matrices
 
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient.png" width="354" height="215">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic.png" width="354" height="215"></p>
  
 
