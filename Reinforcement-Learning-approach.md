@@ -117,8 +117,6 @@ To implement the previous method and test configurations:
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="354" height="215">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="354" height="215"></p>
 
-## 3. Improvement of the algorithm
-
 ### Influence of hyperparameters
 
 The aim of the tables below is to give a general idea of the behaviors noticed. All images in a much bigger size are stored in the folder *pictures/machine_learning* of the GitHub project.
@@ -131,7 +129,7 @@ The aim of the tables below is to give a general idea of the behaviors noticed. 
 |---|-----|-----|-----|-----|---|
 | <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.png" height="100">  |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.2.png"  height="100">    |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.4.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.6.png"  height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.8.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_1.png" height="100"> |
 
-   From observation, the learning rate value has a direct impact on the behavior of the convergence. <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> must be strictly positive to observe changes. In this case, the higher the value, the quicker the convergence, the smaller the cumulative score at step 10000. Surprisingly, little changes between each Q-Table are observable (eg. some obstacle cells are not always exploited), but a general trend persits and the maximum values of the Q-Table stays the same. Consequently, knowing that cumulative score diminishes with higher values of alpha for the same maximum values, we may suppose that when <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> is close to one, the distribution of reward is more accentuate on the extremes. 
+   From observation, the learning rate value has a direct impact on the behavior of the convergence. <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> must be strictly positive to observe changes. In this case, the higher the value, the quicker the convergence, the smaller the cumulative score at step 10000. Surprisingly, little changes between each Q-Table are observable (eg. some obstacle cells are not always exploited), but a general trend persits and the maximum values of the Q-Table stays the same. Consequently, knowing that cumulative score diminishes with higher values of alpha for the same maximum values found in Q-Table, we may suppose that when <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> is close to one, the distribution of rewards is more accentuated on the extremes. 
 
 
 * Discount factor ( <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> )
@@ -144,6 +142,8 @@ Here are some different discount factor values for fixed values of learning rate
 
 From observation, the discount factor has an impact on values stored in the Q-Table, but not on the behavior of the convergence (except if it equals 1, which leads to a divergence). The higher the value of the discount factor, the higher the maximal values stored in the Q-Table, the higher the mean of values of Q-Table. In other words, if the discount factor is close to one, a positive reward influences a bigger group of cells in the Q-Table (long-term reward strategy). Otherwise, a positive reward influences only the cell corresponding to the previous state (instant reward strategy).  
 
+## 3. Improvement of the algorithm
+
 ### Test of the reward system for two points
 
 Instead of simply being a combination of neutral, positive and negative rewards, the reward matrix used in [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf) relies on a various set of reward values, determined by a climb-gradient-like method. Is this method more relevant than classic ones? Is this method convenient for problems with more than two cities?
@@ -154,6 +154,22 @@ Instead of simply being a combination of neutral, positive and negative rewards,
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic.png" width="354" height="215"></p>
  
-The reward matrix presented in the publication (left) seems to encourage an instant reward strategy (discount factor close to 0), whereas the classical one (right) is designed to find shortest path by penalizing all normal cells, and to encourage long-term strategies thanks to its unique positive cell (discount actor close to 1).
+The reward matrix presented in the publication (left) seems to encourage an instant reward strategy (discount factor close to 0), whereas the classical one (right) is designed to find the shortest path by penalizing all normal cells and to encourage long-term strategies thanks to its unique positive cell (discount factor close to 1).
 
-*  Different initialization
+*  Different initializations
+
+Initializing all Q-Table values to zeros allows obtaining a solution with the classic reward matrix, whatever the discount factor.
+However, in order to use the gradient matrix reward, the Q-Table must be set up differently: all the values in the row corresponding to the goal'state must be higher than a certain value (depending on the map, and distance from the starting point). This can be explained by the Bellman's equation that updates the Q-Table:
+
+ <p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/bellman.png" width="537" height="94"></p>
+
+For the gradient reward matrix, just before reaching the goal, the condition  <img src="https://latex.codecogs.com/gif.latex?r&plus;&space;\gamma&space;.max_{a}(Q(s_{t&plus;1},a))&space;>&space;Q(s_{t},a_{t})" title="r+ \gamma .max_{a}(Q(s_{t+1},a)) > Q(s_{t},a_{t})" />  must be verified. If all Q-Table values first equal 0, the condition becomes  <img src="https://latex.codecogs.com/gif.latex?r&space;>&space;Q(s_{t},a_{t})" title="r > Q(s_{t},a_{t})" />, which is not always exact over time as  <img src="https://latex.codecogs.com/gif.latex?max_{a}(Q(s_{t&plus;1},a))" title="max_{a}(Q(s_{t+1},a))" />  is never updated at last step. This may be inconvenient for future experiements.
+
+* Convergences
+
+The two matrices result uses the following hyperparameters: <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" /> = 0.3, episodes = 10000, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> = 0.8, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> = 0.7.
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_test.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_test.png" width="354" height="215"></p>
+
