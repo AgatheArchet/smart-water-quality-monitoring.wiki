@@ -123,7 +123,7 @@ To implement the previous method and test configurations:
 
 * Learning rate
 
-| <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> | 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1 |
+| \alpha| 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1 |
 |---|---|-----|-----|-----|-----|---|
 |   | <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.png" height="100">  |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.2.png"  height="100">    |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.4.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.6.png"  height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.8.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_1.png" height="100"> |
 
