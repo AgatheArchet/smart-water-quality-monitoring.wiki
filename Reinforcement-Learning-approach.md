@@ -98,7 +98,7 @@ To implement the previous method and test configurations:
    * Input the discretized map (0 for normal cells, -1 for obstacles and borders)
    * Specify the hyperparameters for the algorithm (<img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" />, e, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" />, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" />) 
 2. Enable graphical tools for analysis.
-     * Set the boolean *plotEachStep* to *true* to inspect the general behavior of the boat (eg. if it explores enough or too much during  first steps).   
+     * Set the boolean *plotEachStep* to *true* to inspect the general behavior of the boat (eg. if it explores enough or too much during first steps).   
          **Warning**: the algorithm will take _much_ more time to reach the end
      * Set the boolean *plotEachStep* to *false* to obtain graphical results only once the training is done.
      * Choose the maximum *qmax* and minimum *qmin* values to be shown on the Q-Table (to better distinguish the emerging trends). Find below an example of two Q-Tables set up with different limit values. The second one offers many more shades of values, so is better for further analysis.
@@ -123,9 +123,9 @@ To implement the previous method and test configurations:
 
 * Learning rate
 
-| a | 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1 |
+| <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> | 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1 |
 |---|---|-----|-----|-----|-----|---|
-|   | <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.png" height="150">  |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.2.png"  height="150">    |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.4.png" height="150">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.6.png"  height="150">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.8.png" height="150">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_1.png" height="150"> |
+|   | <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.png" height="100">  |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.2.png"  height="100">    |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.4.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.6.png"  height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_0.8.png" height="100">   |  <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/test_alpha_1.png" height="100"> |
 
 * Discount factor
 
