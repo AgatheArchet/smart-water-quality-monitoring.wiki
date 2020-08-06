@@ -105,7 +105,7 @@ To implement the previous method and test configurations:
 
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_bad.png" width="354" height="215">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="354" height="215"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_good.png" width="354" height="215"></p>
 
 3. Interpret with the graphical tools
    * Find below the Q-Table, the map and the reward graph at step 0.
@@ -114,7 +114,8 @@ To implement the previous method and test configurations:
    * The accumulated reward graph permits to estimate how many episodes have been performed (abscissa), and to observe the convergence towards the solution.
  
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="494" height="300"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="494" 
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="494" height="300"></p>
 
 ## 3. Improvement of the algorithm
 
