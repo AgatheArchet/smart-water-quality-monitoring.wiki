@@ -114,8 +114,8 @@ To implement the previous method and test configurations:
    * The accumulated reward graph permits to estimate how many episodes have been performed (abscissa), and to observe the convergence towards the solution.
  
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="450" height="273">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="450" height="273"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="354" height="215">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="354" height="215"></p>
 
 ## 3. Improvement of the algorithm
 
