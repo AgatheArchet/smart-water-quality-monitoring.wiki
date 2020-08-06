@@ -167,9 +167,10 @@ For the gradient reward matrix, just before reaching the goal, the condition  <i
 
 * Convergences
 
-The two matrices result uses the following hyperparameters: <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" /> = 0.3, episodes = 10000, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> = 0.8, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> = 0.7.
+The two results uses the following hyperparameters: <img src="https://latex.codecogs.com/gif.latex?\varepsilon" title="\varepsilon" /> = 0.3, episodes = 10000, <img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> = 0.8, <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> = 0.7.
 
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_test.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_test.png" width="354" height="215"></p>
 
+The 
