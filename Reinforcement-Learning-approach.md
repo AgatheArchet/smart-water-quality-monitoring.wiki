@@ -108,16 +108,18 @@ To implement the previous method and test configurations:
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_good.png" width="354" height="215"></p>
 
 3. Interpret with the graphical tools
-   * Find below the Q-Table, the map and the reward graph at step 0.
-   * The map has a color code for each element: blue for the sea, gray for obstacles and borders, green for starting and ending point, and orange for the path found by the boat (available when each step is plotted). Each cell is labeled with its associated state.
+   * Find below: the graphical tool at step 0 (left) and when training is done (right).
+   * The map has a color code for each element: blue for the sea, gray for obstacles and borders, green for starting and ending point, and orange for the path found by the boat (available when each step is plotted). Each cell is labeled with its associated state. If an optimal solution has been found, the final path will appear on the map.
    * The Q-Table has all its values initialized to 0 at first. The abscissas represent the possible actions for the sailboat, the ordinates all the states corresponding to the different cells of the map. You can identify forbidden actions (due to wind) since their column will not evolve (see above: North and North-East moves cannot be performed). Grey cells of the Q-Table generally refers to the obstacles.
    * The accumulated reward graph permits to estimate how many episodes have been performed (abscissa), and to observe the convergence towards the solution.
  
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="494" 
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q0.png" width="494" height="300">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/q_end.png" width="494" height="300"></p>
 
 ## 3. Improvement of the algorithm
+
+### Influence of hyperparameters
 
 ### Test of the reward system for two points
 
