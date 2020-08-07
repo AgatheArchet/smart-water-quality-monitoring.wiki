@@ -7,7 +7,7 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 [1. The Random strategy](#1-the-random-strategy)  
 [2. The Loop strategy](#2-the-loop-strategy)  
 [3. The Genetic algorithm strategy](#3-the-genetic-algorithm-strategy)  
-[4. The Nearest Neighborh strategy](#4-the-nearest-neighbourg-strategy)
+[4. The Nearest Neighbour strategy](#4-the-nearest-neighbour-strategy)
 
 #### Material needed
 
@@ -22,4 +22,4 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 
 ## 3. The Genetic algorithm strategy
 
-## 4. The Nearest Neighborh strategy
+## 4. The Nearest Neighbour strategy
