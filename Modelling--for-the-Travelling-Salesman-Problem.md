@@ -66,5 +66,10 @@ Considering the sail force, the rudder force and the friction, we finally obtain
 
 This section refers to the strategy proposed by L. Jaulin and F. Le Bars in [_A simple controller for line following of sailboats_](https://www.ensta-bretagne.fr/jaulin/paper_jaulin_irsc12.pdf). 
 
+> Talk about the variable used for control (general diagram).  How the boat controller works (main ideas). Problems linked with the integration method.
 
 ## 3. Represent the TSP with a graph
+
+> Talk about the TSP problem. What must be taken into consideration (wind direction => asymmetrical). Explain why it cannot be solved by Dijsktra and Cristofield algorithms. 
+> Explain the possible shape that the graph can take (Area class)
+> Explain how the graph is created and how the vertices are added (Graph class).
