@@ -19,5 +19,7 @@ Welcome to the smart-water-quality-monitoring wiki!
 
 ### Part 6 : obstacles avoidance strategies
 
+* [Integration of borders and obstacles into the map](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Wiki--:-Integration-of-borders-and-obstacles-into-the-map)
+
 ### Part 7 : intelligent sailboat on TSP (Q-Learning algorithm)
 * [Reinforcement Learning approach](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Reinforcement-Learning-approach)
