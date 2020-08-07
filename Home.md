@@ -15,6 +15,8 @@ Welcome to the smart-water-quality-monitoring wiki!
 
 ### Part 5 : autonomous sailboat on TSP (static algorithms)
 
+* [Four different strategies to find our way](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Wiki-:-Four-different-strategies-to-find-our-way)
+
 ### Part 6 : obstacles avoidance strategies
 
 ### Part 7 : intelligent sailboat on TSP (Q-Learning algorithm)
