@@ -64,9 +64,41 @@ Considering the sail force, the rudder force and the friction, we finally obtain
 
 ## 2. Control the sailboat with waypoints
 
-This section refers to the strategy proposed by L. Jaulin and F. Le Bars in [_A simple controller for line following of sailboats_](https://www.ensta-bretagne.fr/jaulin/paper_jaulin_irsc12.pdf). 
+This section refers to the strategy proposed by L. Jaulin and F. Le Bars in [_A simple controller for line following of sailboats_](https://www.ensta-bretagne.fr/jaulin/paper_jaulin_irsc12.pdf), in which they introduce a pragmatic approach influenced by a potential field strategy for the sailboat model previously described. With this method, the boat is progressively attracted by the line to follow until it fits it.
 
-> Talk about the variable used for control (general diagram).  How the boat controller works (main ideas). Problems linked with the integration method.
+### Parameters
+
+To fit as much as possible to the real sailboat, the different variables calculated by J.Melin (Part 1) are chosen.
+
+* Sensors: The heading θ of the robot is measured by a compass. The angle of the wind ψ is returned by a weather vane. The position m is given by a GPS.
+* Actuators: The inputs of the robot are the angle of the rudder δr and the maximum angle for the sail δmax (which is directly related to the length of the mainsheet).
+* Parameters: δmax is the maximal angle of the rudder, r is the cutoff distance (i.e., we want that the distance of the boat to the line be less than r), γ∞ is the incidence angle and ζ is the close-hauled angle.
+* References: Two points (a,b) which define the line to be followed.
+* State variable: This will be a discrete variable q (-1 or 1) corresponding to the favored tack.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/controller.png" width="335" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/deadZoneRange.png" width="190" height="170"></p>
+
+### Consistency with the wind
+
+Some directions, like paths facing the wind, are not feasible for the sailboat. These unfeasible courses form a no-go zone (painted in grey), that can be avoided thanks to a keep close-hauled strategy. Therefore, instead of directly following a line, the boat will adopt a zigzag trajectory to target the goal while staying at the frontier of the allowed zone.
+
+### Algorithm
+
+Finally, the algorithm groups the two strategies: a potential field strategy if the boat is guaranteed to stay in the allowed zone, and a closed-hauled strategy if it risks to end up in the no-go zone. For more details on each step, consult the paper. 
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/controller_algo.png" width="342" height="300">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/algo_python.png" width="342" height="300">
+</p>
+
+### Implementation
+
+For better precision, a Runge-Kutta integration method has been added to the script. It may be slower than the initial Euler method, but changes are noticeable in sharp bends. The boat is represented as a python class for convenience.
+
+0. Open the python script *boat.py* in the folder PathPlanning of the GitHub project. This script groups the boat modelling as well as the controller.
+1. In the *name == 'main'* section, set up the parameters allowed for the boat and the characteristics of the environment. 
+2. Configure the path at your will accordingly to the example (points A,B,C ...). The matplotlib graph should adapt to the coordinates of your points.
+3. Choose the integration method. Because the Runge-Kutta method is slow, its update can be modified with the *plot_rate* variable (when increased, the plotting could become jolting).
 
 ## 3. Represent the TSP with a graph
 
