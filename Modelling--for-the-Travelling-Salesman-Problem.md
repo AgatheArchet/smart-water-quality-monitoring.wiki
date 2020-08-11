@@ -102,6 +102,55 @@ For better precision, a Runge-Kutta integration method has been added to the scr
 
 ## 3. Represent the TSP with a graph
 
-> Talk about the TSP problem. What must be taken into consideration (wind direction => asymmetrical). Explain why it cannot be solved by Dijsktra and Cristofield algorithms. 
-> Explain the possible shape that the graph can take (Area class)
-> Explain how the graph is created and how the vertices are added (Graph class).
+### The traveling salesman problem problem
+
+The traveling salesman problem ([TSP](https://en.wikipedia.org/wiki/Travelling_salesman_problem)) asks the following question: "Given a list of cities and the distances between each pair of cities, what is the shortest possible route that visits each city and returns to the origin city?". Although apparently simple, the real challenge is to find the optimal path that minimizes the total length of the trip (find the minimal cost Hamiltonian cycle), which is not always easy to determine (NP-hard combinatory problem). Graphs are a common tool to illustrate the givens of the problem.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/complete_graph.png" width="150" height="125"></p>
+
+Such a graph is composed of:
+* vertices, with unique labels, for the different cities to visit
+* edges, for the existing paths that link each city to another
+* weight, to consider the distance between each city.
+
+The simpler TSP generally asks for a complete undirected graph, in which every pair of distinct vertices is connected by a unique city. In other words, every city can be reached from every other city, and since there is no direction, all distances remain the same between two distinct cities (same length to go from A to B, and from B to A).
+
+### The traveling sailboat problem 
+
+Considering a sailboat this time, some adjustments on the previous modelling need to be made. The measurement points are identified as the cities to visit. However, the orientation of the wind prevents the boat from moving in all directions. Consequently, the graph of the problem becomes asymmetrical (oriented). We can consider that all measurement points are still reachable from every other point, but that the distance between two points differs depending on the direction (a wind penalty increases the distance). A complete digraph is obtained to model our problem.
+
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/model/complete_digraph.png" width="150" height="125"></p>
+
+```python
+# details of the addEdge() method adding a wind penalty
+def addEdge(self, from_node, to_node, weight, obstacle=False):
+            xa,ya = self.vertices[from_node]
+            xb,yb = self.vertices[to_node]
+            slope = atan2(yb-ya,xb-xa)
+            penalty = self.wind_speed*cos(self.wind_angle-slope)
+            self.edges[(from_node, to_node)] = weight*(1+max(0,penalty))
+```
+
+In addition, it becomes very difficult to use Dijkstra or Floyd-Warshall algorithms in this case, and there is not any chance to think about the Christofides algorithm (triangle inequality not guaranteed). Some other strategies should be built.
+
+All the vertices' data is stored in lists instead of matrices, to reduce the complexity of the calculations when the number of cities becomes really big. 
+
+### Implementation
+
+To construct your own graph: 
+
+0. Open the graph.py python script in the folder PathPlanning of the GitHub project.  
+1. In the 'name'=='main' section, copy-paste this script to create a simple graph:
+
+```python
+
+x,y = [0,1,3,2.5,6,5,4],[0,1,6,1,0.5,4,1]
+G = Graph() 
+G.defineWind(angle=pi/2,speed=5)
+G.addVertices(x,y)  # adds the nodes
+G.addEdgesAll()  # defines how the nodes are linked together
+G.plot()
+plt.show()
+
+```
+2. To discover more possibilities with this class, consult the next wiki guide: [Four different strategies to find our way](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Wiki-:-Four-different-strategies-to-find-our-way).
