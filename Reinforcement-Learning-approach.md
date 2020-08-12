@@ -174,4 +174,29 @@ The two results use the following hyperparameters: <img src="https://latex.codec
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_test.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_test.png" width="354" height="215"></p>
 
-Using the classic reward matrix (right) tends to make the algorithm converge more quickly. Both result in the same optimal solution for this map and configuration. However, with different hyperparameters, the gradient reward matrix (left) does not always propose a solution (because of infinite loops due to similar values in the Q-Table). By analyzing the final appearance of the Q-Tables, it seems that values created by the "gradient" rewarding are quite gradual and continuous, while those of the "classic" rewarding look more heterogeneous. This may reflect a confidence in the path found among other possibilities.
+Using the classic reward matrix (right) tends to make the algorithm converge more quickly. Both of them result in the same optimal solution for this map and configuration. However, with different hyperparameters, the gradient reward matrix (left) does not always propose a solution (because of infinite loops due to similar values in the Q-Table). By analyzing the final appearance of the Q-Tables, it seems that values created by the "gradient" rewarding are quite gradual and continuous, while those of the "classic" rewarding look more heterogeneous. This may reflect a confidence in the path found among other possibilities.
+
+### Test of the reward system for three points and more
+
+Taking into consideration more than two points on the map forces to update the two previous reward systems. Ideally, the optimal shortest path should go through every measurement point only once. By calculating the rewards accordingly to each interesting point's position, this condition is not verified: the boat can return to the same point, again and again, to maximize its score while ignoring the other points to discover. One possible solution is to update the reward matrix after having visited a point.
+
+#### A dynamic reward matrix
+
+During the Q-Learning algorithm is running, the reward matrix can be updated as follow:
+``` 
+0. Initialization 
+   * R0: all points are equally considered to prevent any influence on the solution.
+1. Update for one episode
+   * R = R0
+   * While all points have not been visited:
+     * If a point P is reached:
+       * R = R(points - P)  # the reward matrix is recalculated with the remaining points
+       * points = points - P  # the remaining points to visit
+```
+
+This updating method can be applied to both previous reward systems. For instance:
+ 
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_3points.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_update.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_update.png" width="354" height="215"></p>
