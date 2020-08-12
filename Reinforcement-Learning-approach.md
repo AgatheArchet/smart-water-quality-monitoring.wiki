@@ -197,6 +197,6 @@ During the Q-Learning algorithm is running, the reward matrix can be updated as 
 This updating method can be applied to both previous reward systems. For instance:
  
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_3points.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_update.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_update.png" width="354" height="215"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_3points.png" width="329" height="200"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_update.png" width="329" height="200"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_update.png" width="329" height="200"></p>
