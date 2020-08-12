@@ -180,7 +180,7 @@ Using the classic reward matrix (right) tends to make the algorithm converge mor
 
 Taking into consideration more than two points on the map forces to update the two previous reward systems. Ideally, the optimal shortest path should go through every measurement point only once. By calculating the rewards accordingly to each interesting point's position, this condition is not verified: the boat can return to the same point, again and again, to maximize its score while ignoring the other points to discover. One possible solution is to update the reward matrix after having visited a point.
 
-#### A dynamic reward matrix
+* A dynamic reward matrix
 
 During the Q-Learning algorithm is running, the reward matrix can be updated as follow:
 ``` 
@@ -194,9 +194,28 @@ During the Q-Learning algorithm is running, the reward matrix can be updated as 
        * points = points - P  # the remaining points to visit
 ```
 
-This updating method can be applied to both previous reward systems. For instance:
+This updating method can be applied to both previous reward systems. An example of initialization with points in green (starting position is not consider in reward matrices):
  
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_3points.png" width="275" height="170">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_gradient_update.png" width="275" height="170">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/reward_matrix_classic_update.png" width="275" height="170"></p>
+
+* Implementation
+
+0. Open the *QLearningCities.py* and the *QLearning_plotCities.py* python scripts in the *PathPlanning* folder of the GitHub project.
+1. In the name=='main' section, as for the two points configuration, configure at your will the parameters. This time, you can add several points in the *goal* variable.
+2. Choose and uncomment the reward system.   
+   **Warning**: The hyperparameters chosen for the two points configuration may not work here.
+
+* Analysis of the method
+
+Whereas the static reward system offered systematically a solution for a wide range of hyperparameters, the updating strategy seems to be more sensitive to certain specific values. The classic reward system needs a low learning rate (<img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> = 0.3) and a high discount factor (<img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> = 0.7), but does not provide a solution regularly. On the contrary, the gradient reward system proposed by the authors needs a higher learning rate (<img src="https://latex.codecogs.com/gif.latex?\alpha" title="\alpha" /> = 0.7), a lower discount factor (<img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> = 0.3), and frequently provides a solution for a large number of episodes. This time, the two systems do not converge exactly towards the same solution. Here are the two results (gradient on left, classic on right):
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/map3cities_gradient_reward_α_0.7_γ_0.3._ε_0.3_30K.png" width="354" height="215"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/map3cities_classic_reward_α_0.5_γ_0.8._ε_0.3.png" width="354" height="215"></p>
+
+From observations, the classic reward system could converge less frequently because of the appearance of random noise with time. This perturbation may come from updating the reward matrix and can confuse the agent. Another source of error occurs with both algorithms because it is impossible to force the order in which each city is discovered. One time, the path will begin by point A and finish on point B, another time it will be the opposite. Considering the wind in addition, the algorithms generally tend to find a "blurred path" close to the solution with some points of interest missing in the optimal found path.
+
+As such, the gradient reward system imagined in the paper seems more reliable for this issue. Cases with more points have been tested, but the results are less convincing.
