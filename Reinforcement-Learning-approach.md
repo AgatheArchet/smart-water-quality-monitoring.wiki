@@ -145,7 +145,7 @@ From observation, the discount factor has an impact on values stored in the Q-Ta
 
 ## 3. Improvement of the algorithm
 
-### Test of the reward system for two points
+### Test of the reward systems for two points
 
 Instead of simply being a combination of neutral, positive and negative rewards, the reward matrix used in [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf) relies on a various set of reward values, determined by a climb-gradient-like method. Is this method more relevant than classic ones? Is this method convenient for problems with more than two cities?
 
@@ -176,7 +176,50 @@ The two results use the following hyperparameters: <img src="https://latex.codec
 
 Using the classic reward matrix (right) tends to make the algorithm converge more quickly. Both of them result in the same optimal solution for this map and configuration. However, with different hyperparameters, the gradient reward matrix (left) does not always propose a solution (because of infinite loops due to similar values in the Q-Table). By analyzing the final appearance of the Q-Tables, it seems that values created by the "gradient" rewarding are quite gradual and continuous, while those of the "classic" rewarding look more heterogeneous. This may reflect a confidence in the path found among other possibilities.
 
-### Test of the reward system for three points and more
+### Further comparison between the reward systems for two points
+
+In the [High-Level Path Planning for an Autonomous Sailboat Robot Using Q-Learning](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7146235/pdf/sensors-20-01550.pdf) paper, the authors have organized a series of different scenarios to test the robustness of their model. These scenarios can be reused to compare further step by step the two reward systems. The same hyperparameters as described in the paper for each scenario will be used. Results from the gradient reward system are on left, from classic reward system on right.
+
+
+* Scenarios 1a/1b (area without obstacles with fixed wind direction, for different starting and ending points)
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario1a_gradient.png" width="383" height="230"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario1a_classic.png" width="383" height="230"></p>
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario1b_gradient.png" width="383" height="230"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario1b_classic.png" width="383" height="230"></p>
+
+For scenarios 1a and 1b, the two reward systems converge towards the same solutions, the classic reward system is quicker though.
+
+* Scenarios 2a/2b (area with obstacles with fixed wind direction, for different starting and ending points)
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario2a_gradient.png" width="383" height="230"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario2a_classic.png" width="383" height="230"></p>
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario2b_gradient.png" width="383" height="230"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario2b_classic.png" width="383" height="230"></p>
+
+For scenarios 2a and 2b, with additional obstacles in their zone, the two reward systems nearly converge towards the same solutions. As described in the paper, the convergence takes more time to be reached than in scenarios with no obstacles.
+
+* Scenarios 3a/3b/3c (area without obstacles with different wind directions, for same starting and ending points)
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario3a_gradient.png" width="383" height="230"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario3a_classic.png" width="383" height="230"></p>
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario3b_gradient.png" width="383" height="230"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario3b_classic.png" width="383" height="230"></p>
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario3c_gradient.png" width="383" height="230"> &nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/machine_learning/scenario3c_classic.png" width="383" height="230"></p>
+
+Concerning the last three scenarios, the two reward systems do not converge towards the same solution, but the score of each final path is the same in each case. Maybe, here, the classic reward system (on right) suggests paths with fewer zigzag lines, that could be more easily performed by the boat. However this cannot be generalized as this system could have found as well the same paths as the other one (because of their identical score). 
+
+This further comparison has finally led to the same observations as the previous one (Q-Table final appearance, convergence speed). For nearly identical results, the classic reward system could replace the gradient one if convergence speed is a crucial criterion.
+
+### Test of the reward systems for three points and more
 
 Taking into consideration more than two points on the map forces to update the two previous reward systems. Ideally, the optimal shortest path should go through every measurement point only once. By calculating the rewards accordingly to each interesting point's position, this condition is not verified: the boat can return to the same point, again and again, to maximize its score while ignoring the other points to discover. One possible solution is to update the reward matrix after having visited a point.
 
@@ -218,4 +261,4 @@ Whereas the static reward system offered systematically a solution for a wide ra
 
 From observations, the classic reward system could converge less frequently because of the appearance of random noise with time. This perturbation may come from updating the reward matrix and can confuse the agent. Another source of error occurs with both algorithms because it is impossible to force the order in which each city is discovered. One time, the path will begin by point A and finish on point B, another time it will be the opposite. Considering the wind in addition, the algorithms generally tend to find a "blurred path" close to the solution with some points of interest missing in the optimal found path.
 
-As such, the gradient reward system imagined in the paper seems more reliable for this issue. Cases with more points have been tested, but the results are less convincing.
+As such, the gradient reward system imagined in the paper seems more reliable for this issue. Cases with more points have been tested, but the results are less convincing and take even more time for a single training (more than 5 minutes for 10K steps).
