@@ -6,7 +6,7 @@ All paths calculated with previous algorithms offer solutions, but not necessari
 
 [1. Q-Learning principles](#1-q-learning-principles)  
 [2. Reinforcement learning applied to an autonomous sailboat](#2-reinforcement-learning-applied-to-an-autonomous-sailboat)  
-[3. Improvement of the algorithm](3-improvement-of-the-algorithm)  
+[3. Improvement of the algorithm](#3-improvement-of-the-algorithm)  
 
 #### Material needed
 
