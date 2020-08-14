@@ -23,10 +23,37 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 
 Some situations ask to define the edges in a particular way. The *Graph* python class already proposes three kinds of set up: 
 * Manual Setup: to build all the edges on your own, or to modify one particular value.
-
+```python
+# the graph is already initialized with vertices, the wind is defined.
+print(graph.vertices) # to know the indexes of the two vertices we want to link together.
+graph.addEdge(from_node = index1, to_node = index2, weight = value, obstacle=False) # construct edge in one direction
+print(graph.edges[(index1,index2)]) # returns the weight
+print(graph.edges[(index2,index1)]) # does not work
+```
+```python
+# the graph is already initialized with vertices, the wind is defined.
+print(graph.vertices) # to know the available coordinates
+graph.addEdgeFromCoords(from_node = (x1,y1), to_node = (x2,y2) , weight= value)
+print(graph.edges[(index1,index2)]) # returns a first weight
+print(graph.edges[(index2,index1)]) # returns a second weight
+```
 * Complete Setup: to connect all the vertices together, in order to create a complete graph. 
 
-* Delaunay Setup: to connect the vertices with their closest neighbors, so that it automatically disqualify long edges.
+```python
+# the graph is already initialized with vertices, the wind is defined.
+graph.addEdgesAll()
+print(graph.edges) # all the existing links with their associated weight
+```
+
+* Delaunay Setup: to connect the vertices with their closest neighbors, so that it automatically disqualifies long edges.
+
+```python
+# the graph is already initialized with vertices, the wind is defined.
+graph.addEdgesDelaunay()
+print(graph.edges) # all the existing links with their associated weight
+```
+
+> If the wind speed is superior to 0, the weighted graph.edges[(vertexA,vertexB)] and graph.edges[(vertexB,vertexA)] are not equal due to wind penality.
 
 ## 2. The Random strategy
 
