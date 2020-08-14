@@ -4,10 +4,11 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 
 #### Table of contents
 
-[1. The Random strategy](#1-the-random-strategy)  
-[2. The Loop strategy](#2-the-loop-strategy)  
-[3. The Genetic algorithm strategy](#3-the-genetic-algorithm-strategy)  
-[4. The Nearest Neighbour strategy](#4-the-nearest-neighbour-strategy)
+[1. How to define the edges?](#1-how-to-define-the-edges)  
+[2. The Random strategy](#2-the-random-strategy)  
+[3. The Loop strategy](#3-the-loop-strategy)  
+[4. The Genetic algorithm strategy](#4-the-genetic-algorithm-strategy)  
+[5. The Nearest Neighbour strategy](#5-the-nearest-neighbour-strategy)
 
 #### Material needed
 
@@ -18,10 +19,19 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 
 > This wiki assumes you have already read the [Modelling for the salesman problem](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Modelling--for-the-Travelling-Salesman-Problem) wiki section
 
-## 1. The Random strategy
+## 1. How to define the edges?
 
-## 2. The Loop strategy
+Some situations ask to define the edges in a particular way. The *Graph* python class already proposes three kinds of set up: 
+* Manual Setup: to build all the edges on your own, or to modify one particular value.
 
-## 3. The Genetic algorithm strategy
+* Complete Setup: to connect all the vertices together, in order to create a complete graph. 
 
-## 4. The Nearest Neighbour strategy
+* Delaunay Setup: to connect the vertices with their closest neighbors, so that it automatically disqualify long edges.
+
+## 2. The Random strategy
+
+## 3. The Loop strategy
+
+## 4. The Genetic algorithm strategy
+
+## 5. The Nearest Neighbour strategy
