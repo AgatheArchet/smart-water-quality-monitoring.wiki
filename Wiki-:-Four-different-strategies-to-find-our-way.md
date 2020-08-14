@@ -17,7 +17,7 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 
 > You can use Python 2.7 but some characters may be not recognized by this version (Greek alphabet).
 
-> This wiki assumes you have already read the [Modelling for the salesman problem](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Modelling--for-the-Travelling-Salesman-Problem) wiki section
+> This wiki assumes you have already read the [Modelling for the salesman problem](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Modelling--for-the-Travelling-Salesman-Problem) wiki section, especially the last part.
 
 ## 1. How to define the edges?
 
@@ -57,8 +57,14 @@ print(graph.edges) # all the existing links with their associated weight
 
 ## 2. The Random strategy
 
+> The first path is randomly generated. Two random points of the path are exchanged to create a new path. If this new path is shorter, we keep this path. Otherwise, we keep the previous one.
+
 ## 3. The Loop strategy
+
+> The first path is randomly generated. From two loops range(i,n) and range (j,n), two points i and a point j are exchanged to create a new path. If this new path is shorter, we keep this path. Otherwise, we keep the previous one.
 
 ## 4. The Genetic algorithm strategy
 
 ## 5. The Nearest Neighbour strategy
+
+> The first point is the starting point of the graph. The next point of the path will be the nearest neighbor of the previous point. This algorithm runs in one tour.
