@@ -16,6 +16,8 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 
 > You can use Python 2.7 but some characters may be not recognized by this version (Greek alphabet).
 
+> This wiki assumes you have already read the [Modelling for the salesman problem](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Modelling--for-the-Travelling-Salesman-Problem) wiki section
+
 ## 1. The Random strategy
 
 ## 2. The Loop strategy
