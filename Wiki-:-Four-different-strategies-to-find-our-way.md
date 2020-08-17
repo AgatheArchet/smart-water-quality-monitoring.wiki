@@ -21,10 +21,16 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 
 ## 1. How to define the edges?
 
-Some situations ask to define the edges in a particular way. The *Graph* python class already proposes three kinds of set up: 
-* Manual Setup: to build all the edges on your own, or to modify one particular value.
+After having declared the graph, chosen the wind's characteristics, and added the vertices, you have to decide how to define the edges. 
+The *Graph* python class in the *graph.py* script of the *PathPlanning* folder already proposes three kinds of set up: 
+* Manual Setup: to build all the edges on your own, or to modify one particular value (from its index or coordinates).
 ```python
-# the graph is already initialized with vertices, the wind is defined.
+# definition of the graph and the wind
+x,y = [0,1,3,2.5,6,5,4],[0,1,6,1,0.5,4,1]
+graph = Graph() 
+graph.defineWind(angle=pi/2,speed=5)
+graph.addVertices(x,y)
+
 print(graph.vertices) # to know the indexes of the two vertices we want to link together.
 graph.addEdge(from_node = index1, to_node = index2, weight = value, obstacle=False) # construct edge in one direction
 print(graph.edges[(index1,index2)]) # returns the weight
@@ -57,14 +63,106 @@ print(graph.edges) # all the existing links with their associated weight
 
 ## 2. The Random strategy
 
-> The first path is randomly generated. Two random points of the path are exchanged to create a new path. If this new path is shorter, we keep this path. Otherwise, we keep the previous one.
+Although not very optimized, the use of randomness is a basic alternative to exact and costly algorithms that compare all possible path combinations. This algorithm provides good results for a large number of iterations.
+
+* Description
+```
+Init: The first path is randomly generated. 
+
+Actualization: Two random points of the path are exchanged to create a new path. 
+               If this new path is shorter, we keep this path. 
+               Otherwise, we keep the previous one.
+```
+* Implementation
+```python
+x,y = [0,1,3,2.5,6,5,4],[0,1,6,1,0.5,4,1]
+graph = Graph() 
+graph.defineWind(angle=pi/2,speed=5)
+graph.addVertices(x,y)
+graph.addEdgesAll()
+graph.solveRandom(nb_of_tour=100000,show_evolution=True)
+graph.plot() # graph before resolution
+graph.plotPath(gradual=True) # graph with found path 
+plt.figure(1)
+plt.show()
+```
 
 ## 3. The Loop strategy
 
-> The first path is randomly generated. From two loops range(i,n) and range (j,n), two points i and a point j are exchanged to create a new path. If this new path is shorter, we keep this path. Otherwise, we keep the previous one.
+This method is more exhaustive than the random strategy since all possible pairs of vertices are exchanged and tested. One iteration automatically tests all pairs of vertices once, so this method needs fewer iterations than the previous one.
 
-## 4. The Genetic algorithm strategy
+* Description
+```
+Init: The first path is randomly generated. 
+
+Actualization: For i in range(number_of_vertices):
+                   For j in range(i) and j!=i :
+                      Points i and j of the path are exchanged to create a new path. 
+                      If this new path is shorter, we keep this path. 
+                      Otherwise, we keep the previous one.
+```
+* Implementation
+```python
+x,y = [0,1,3,2.5,6,5,4],[0,1,6,1,0.5,4,1]
+graph = Graph() 
+graph.defineWind(angle=pi/2,speed=5)
+graph.addVertices(x,y)
+graph.addEdgesAll()
+graph.solveLoop(nb_of_tour=100,show_evolution=True)
+graph.plot() # graph before resolution
+graph.plotPath(gradual=True) # graph with found path 
+plt.figure(1)
+plt.show()
+```
 
 ## 5. The Nearest Neighbour strategy
 
-> The first point is the starting point of the graph. The next point of the path will be the nearest neighbor of the previous point. This algorithm runs in one tour.
+The philosophy of this approach (greedy algorithm) is making the locally optimal choice at each stage. There is no guarantee to find the best optimal path, but at least a solution is proposed in a very reasonable number of steps.
+
+* Description
+```
+Init: The first point of the path is the starting point of the graph. 
+
+Actualization: The next point of the path will be the nearest neighbor of the previous point. 
+```
+* Implementation
+```python
+x,y = [0,1,3,2.5,6,5,4],[0,1,6,1,0.5,4,1]
+graph = Graph() 
+graph.defineWind(angle=pi/2,speed=5)
+graph.addVertices(x,y)
+graph.addEdgesAll()
+graph.solveNearestNeighbour()
+graph.plot() # graph before resolution
+graph.plotPath(gradual=True) # graph with found path 
+plt.figure(1)
+plt.show()
+```
+## 4. The Genetic algorithm strategy
+
+The last algorithm is inspired by Charles Darwin's theory of natural evolution. It reflects the process of natural selection where the fittest individuals are selected for reproduction in order to produce offspring of the next generation. Relevant results emerge with a minimal number of individuals and an high temperature.
+
+* Description
+```
+Init: A population of individuals is created. Each individual is a randomly generated path.
+      The initial fitness score of each individual is calculated.
+
+Actualization: Crisis: Only the best 50% of individuals survived (based on fitness score). 
+               Children are born (a surviving individual duplicates himself two or three times, like some bacterias, to keep the population constant).
+               Mutations occur: two random points are exchanged in the path of each individual.
+                 If the individual is fitter, he survives.
+                 Otherwise, if an individual has not become fitter with mutations, its chances of surviving are of 0.987 (luck).
+```
+* Implementation
+```python
+x,y = [0,1,3,2.5,6,5,4],[0,1,6,1,0.5,4,1]
+graph = Graph() 
+graph.defineWind(angle=pi/2,speed=5)
+graph.addVertices(x,y)
+graph.addEdgesAll()
+graph.solveGenetic(temperature = 1000000, pop_size = 20, show_evolution=True)
+graph.plot() # graph before resolution
+graph.plotPath(gradual=True) # graph with found path 
+plt.figure(1)
+plt.show()
+```
