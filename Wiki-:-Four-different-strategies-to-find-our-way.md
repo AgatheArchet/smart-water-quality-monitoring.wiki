@@ -209,10 +209,10 @@ For a North wind:
 Actually, in the case of a simple rectangular grid, the nearest neighbor strategy seems to provides the optimal existing path (17.47 length).  A trend for straight and parallel sections of path also emerges with other algorithms, but they cannot compete here with the score found by the first one, certainly because the process got stuck at a time and it asks too many changes to significantly decrease the total length (cf the convergence). The loop strategy converges faster than the random strategy. The genetic strategy needs more time than the others, but already offers a better score than the random-based algorithms. For an East wind:
 
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_random.png" width="450" height="150">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_loop.png" width="450" height=150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_random.png" width="400" height="133">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_loop.png" width="400" height=133">
 </p><p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_neighbour.png" width="450" height="150">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_genetic.png" width="450" height="150"></p>
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_neighbour.png" width="400" height="133">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_genetic.png" width="400" height="133"></p>
 
 The observations are the same, but the sensitivity to the wind's direction is visible. 
