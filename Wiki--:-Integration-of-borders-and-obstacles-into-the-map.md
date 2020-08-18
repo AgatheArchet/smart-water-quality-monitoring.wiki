@@ -21,9 +21,31 @@ To make sure the boat will avoid obstacles without modifying its general traject
 * Steps of the algorithm
 
 0. Polygon obstacles are inflated accordingly to a safety distance. Edges intersecting this new polygon are removed.
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_0.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_1.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_2.png" width="300" height="150">
+</p>
+
 1. All pairs of points with no edges linking them anymore are identified.
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_3.png" width="300" height="150"></p>
+
 2. For each pair of points (A,B), summits of the safety polygon that are directly accessible from them are kept as new trajectory candidates. With projection (consult the paper for more details), the more insightful ones are selected.
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_4.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_5.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_5_2.png" width="300" height="150"></p>
+
 3. Finally, the candidates allowing the shortest detour are selected, the newly formed path is added to the graph. 
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_5_3.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_6.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_7.png" width="300" height="150"></p>
 
 * Implementation
 
@@ -71,22 +93,22 @@ In another scenario, where the boat needs to go through a zone with multiple obs
 
 0. The coordinates of the edges of the obstacles as well as the frame of the zone are the points used to obtain the Voronoi diagram. Concave obstacles are transformed into convex polygons for convenience.
 
-<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/Voronoi_step_0.png" width="300" height="150">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/Voronoi_step_1.png" width="300" height="150">
+<p align="center"><img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/Voronoi_step_0.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/Voronoi_step_1.png" width="300" height="150">
 </p>
 
 1. The Voronoi diagram is generated. Edges passing trough obstacles or inside them are identified and removed.
 
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/Voronoi_step_2.png" width="300" height="150">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/Voronoi_step_3.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/Voronoi_step_2.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/Voronoi_step_3.png" width="300" height="150">
 </p>
 
 2. Finally, Dijkstra's algorithm is used to join another point using the shortest path.
 
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/Voronoi_step_4.png" width="300" height="150">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/Voronoi_step_5.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/Voronoi_step_4.png" width="300" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/Voronoi_step_5.png" width="300" height="150">
 </p>
  
 * Implementation
