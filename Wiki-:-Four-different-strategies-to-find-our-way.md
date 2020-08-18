@@ -282,8 +282,8 @@ x,y = coast.points_lat, coast.points_lon
 The Delaunay method may appear as not fully reliable for this kind of area. On the contrary, the allEdges method is more likely to guarantee alternative paths to leave from the points inside sensible zones (near borders).
  
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesall.png" width="450" height="150">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesDelaunay.png" width="450" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesall.png" width="400" height="133">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesDelaunay.png" width="400" height="133">
 </p>
 
 > Note: graphs are build with an additional option for coastal shapes :  #G = Graph(coast.contour) instead of #G = Graph().
