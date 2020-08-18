@@ -10,7 +10,8 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 [b. The Loop strategy](#b-the-loop-strategy)  
 [c. The Genetic algorithm strategy](#c-the-genetic-algorithm-strategy)  
 [d. The Nearest Neighbour strategy](#d-the-nearest-neighbour-strategy)  
-[3. Implementation and comparison](#3-implementation-and-comparison)
+[3. Implementation and comparison](#3-implementation-and-comparison)   
+[4. Test with different shapes](#4-tests-with-different-shapes)
 #### Material needed
 
 * Python 3.6
@@ -216,3 +217,6 @@ Actually, in the case of a simple rectangular grid, the nearest neighbor strateg
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_genetic.png" width="400" height="133"></p>
 
 The observations are the same, but the sensitivity to the wind's direction is visible. 
+
+## 4. Test with different shapes
+
