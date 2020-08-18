@@ -11,7 +11,7 @@ Now that the sailboat and the measurement zone are defined and modeled, various 
 [c. The Genetic algorithm strategy](#c-the-genetic-algorithm-strategy)  
 [d. The Nearest Neighbour strategy](#d-the-nearest-neighbour-strategy)  
 [3. Implementation and comparison](#3-implementation-and-comparison)   
-[4. Test with different shapes](#4-tests-with-different-shapes)
+[4. Additional shapes](#4-additional-shapes)
 #### Material needed
 
 * Python 3.6
@@ -218,7 +218,7 @@ Actually, in the case of a simple rectangular grid, the nearest neighbor strateg
 
 The observations are the same, but the sensitivity to the wind's direction is visible. 
 
-## 4. Test with different shapes
+## 4. Additional shapes
 
 For more realistic simulations with variable measuring zones, three shapes have been conceived in the *area_generator.py* script. A graphical tool is added to quickly visualize generated maps with the starting point colored in red.
 
@@ -278,6 +278,7 @@ coast.placeMeasurementPoints()
 coast.generateMap() # plot
 x,y = coast.points_lat, coast.points_lon
 ```
+> Note: graphs are built with an additional option for coastal shapes :  #G = Graph(coast.contour) instead of #G = Graph().
 
 The Delaunay method may appear as not fully reliable for this kind of area. On the contrary, the allEdges method is more likely to guarantee alternative paths to leave from the points inside sensible zones (near borders).
  
@@ -286,4 +287,7 @@ The Delaunay method may appear as not fully reliable for this kind of area. On t
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesDelaunay.png" width="400" height="133">
 </p>
 
-> Note: graphs are build with an additional option for coastal shapes :  #G = Graph(coast.contour) instead of #G = Graph().
+Obstacles avoidance strategies need to be implemented to allow the perfect exploitation of this shape (next wiki):
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesDelaunay_solved.png" width="320" height="240"></p>
