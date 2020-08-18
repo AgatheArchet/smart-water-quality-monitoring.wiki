@@ -198,7 +198,7 @@ To solve your own TSP problem:
 
 A graphical tool was added to the code for a better understanding of the result. The path first is green and gradually becomes red until the end. There is no evolution of score over time for the nearest neighbor strategy because it needs only one iteration.
 
-For a North wind:
+For a North wind, with all edges existing at the beguinning:
 
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_N_random.png" width="400" height="133">
@@ -207,7 +207,7 @@ For a North wind:
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_N_neighbour.png" width="400" height="133">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_N_genetic.png" width="400" height="133"></p>
 
-Actually, in the case of a simple rectangular grid, the nearest neighbor strategy seems to provides the optimal existing path (17.47 length).  A trend for straight and parallel sections of path also emerges with other algorithms, but they cannot compete here with the score found by the first one, certainly because the process got stuck at a time and it asks too many changes to significantly decrease the total length (cf the convergence). The loop strategy converges faster than the random strategy. The genetic strategy needs more time than the others, but already offers a better score than the random-based algorithms. For an East wind:
+Actually, in the case of a simple rectangular grid, the nearest neighbor strategy seems to provides the optimal existing path (17.47 length).  A trend for straight and parallel sections of path also emerges with other algorithms, but they cannot compete here with the score found by the first one, certainly because the process got stuck at a time and it asks too many changes to significantly decrease the total length (cf the convergence). The loop strategy converges faster than the random strategy. The genetic strategy needs more time than the others, but already offers a better score than the random-based algorithms. For an East wind, with all edges existing at the beguinning:
 
 <p align="center">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/wind_W_random.png" width="400" height="133">
@@ -220,3 +220,70 @@ The observations are the same, but the sensitivity to the wind's direction is vi
 
 ## 4. Test with different shapes
 
+For more realistic simulations with variable measuring zones, three shapes have been conceived in the *area_generator.py* script. A graphical tool is added to quickly visualize generated maps with the starting point colored in red.
+
+* grid shape
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_grid.png" width="320" height="240">
+</p>
+This shape adapts to simple measurement zones far from the coast. Coordinates of the generated points can be written in a *points.txt* file to be used later.
+
+```python
+nb_of_points = 100
+GPSpoints = np.array([[0,0],[0,100],[100,100],[100,0],[0,0]]) # 5 points for a rectangular contour 
+grid = Area(nb_of_points,GPSpoints[0,:],GPSpoints,"grid")
+grid.placeMeasurementPoints()
+x = grid.points_lat.reshape(nb_of_points).tolist()
+y = grid.points_lon.reshape(nb_of_points).tolist()
+grid.generateMap() # plot 
+#  grid.generateFile()  # to write in a points.txt file 
+
+# to use in the *graph.py* script to read the *points.txt* file 
+
+# begining,lat,lon = readData("points.txt")
+# x_list_utm,y_list_utm = LatLonToUTMXY(lat,lon)
+# x_list,y_list = normalize(x_list_utm,y_list_utm)
+```
+
+* circle shape
+
+This shape adapts to measurement zones that should particularly focus on a specific point, far from the coast. The Delaunay edges construction method and the Nearest Neighbor strategy are highly recommended for this shape.
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_circle.png" width="320" height="240">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_circle_delaunay.png" width="320" height="240">
+</p>
+
+```python
+center, beginning = [1,1],[4,4]
+circle = Area(65,beginning,beginning,"circle",center, angle_division=16)
+circle.placeMeasurementPoints()
+x,y = circle.points_lat, circle.points_lon
+circle.generateMap()
+```
+
+* coastal shape
+
+This shape was though to reproduce irregular coastal contours.
+
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast.png" width="320" height="240">
+</p>
+
+```python
+GPSpoints = np.array([[1,1],[10,1],[10,10],[9,9],[8,9],[7,10.8],[6,10.8],[6.5,10],[6,8],[5,11],[4,9],[3,8.5],[2,11],[1,10],[1,1]])
+coast = Area(100,GPSpoints[0,:],GPSpoints,"coastal")
+coast.placeMeasurementPoints()
+coast.generateMap() # plot
+x,y = coast.points_lat, coast.points_lon
+```
+
+The Delaunay method may appear as not fully reliable for this kind of area. On the contrary, the allEdges method is more likely to guarantee alternative paths to leave from the points inside sensible zones (near borders).
+ 
+<p align="center">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesall.png" width="450" height="150">
+<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/TSP/map_coast_edgesDelaunay.png" width="450" height="150">
+</p>
+
+> Note: graphs are build with an additional option for coastal shapes :  #G = Graph(coast.contour) instead of #G = Graph().
