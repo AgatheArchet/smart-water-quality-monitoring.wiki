@@ -36,7 +36,6 @@ To make sure the boat will avoid obstacles without modifying its general traject
 2. For each pair of points (A,B), summits of the safety polygon that are directly accessible from them are kept as new trajectory candidates. With projection (consult the paper for more details), the more insightful ones are selected.
 
 <p align="center">
-<img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_4.png" width="320" height="240">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_5.png" width="320" height="240">
 <img src="https://github.com/AgatheArchet/smart-water-quality-monitoring/blob/master/pictures/avoidance/step_5_2.png" width="320" height="240"></p>
 
