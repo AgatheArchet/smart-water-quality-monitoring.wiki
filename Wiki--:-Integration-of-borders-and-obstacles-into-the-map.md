@@ -12,6 +12,8 @@ The majority of coastal areas have irregular borders and obstacles. Then, the au
 * Python 3.6
 * Modules used: matplotlib, scipy, numpy, math
 
+> This wiki assumes you have already read the [Four strategies to find our way](https://github.com/AgatheArchet/smart-water-quality-monitoring/wiki/Wiki-:-Four-different-strategies-to-find-our-way) wiki section.
+
 > You can use Python 2.7 but some characters may be not recognized by this version (Greek alphabet).
 
 ## 1. Avoid obstacles with short detours
